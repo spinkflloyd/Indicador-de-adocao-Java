@@ -21,8 +21,8 @@
     h2{font-size:1.25rem;margin:0 0 12px}
 
     .topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);box-shadow:0 4px 18px rgba(20,38,43,.06)}
-    nav[role=tablist]{display:flex;flex-wrap:nowrap;gap:6px;max-width:980px;margin:0 auto;padding:10px 20px;overflow-x:auto;scrollbar-width:thin}
-    nav button{flex:0 0 auto;white-space:nowrap}
+    nav[role=tablist]{display:flex;flex-wrap:nowrap;gap:6px;width:100%;margin:0;padding:10px clamp(16px,3vw,40px);overflow-x:auto;scrollbar-width:thin}
+    nav button{flex:1 0 auto;white-space:nowrap;text-align:center}
     .pagina{padding-top:28px}
     nav button{font:600 .94rem var(--fonte);color:var(--suave);background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 13px;cursor:pointer;transition:background .22s ease,color .22s ease,transform .22s ease,border-color .22s ease}
     nav button[aria-selected=true]{color:#fff;background:var(--verde);border-color:var(--verde);box-shadow:0 5px 13px rgba(11,107,99,.18)}
