@@ -23,6 +23,10 @@ public class AnuncioEntity {
     @Column(nullable=false, length=100) private String cidade;
     /** APROVADO aparece no site; PENDENTE fica escondido até a administração aprovar. */
     @Column(nullable=false, length=20, columnDefinition="varchar(20) not null default 'APROVADO'") private String status;
+    /** Informativo: não entra nas 7 regras. */
+    @Column(nullable=false, columnDefinition="boolean not null default false") private boolean castrado;
+    /** DISPONIVEL, EM_PROCESSO ou ADOTADO (independe da moderação em "status"). */
+    @Column(nullable=false, length=20, columnDefinition="varchar(20) not null default 'DISPONIVEL'") private String situacao = "DISPONIVEL";
     @Column(nullable=false) private Instant criadoEm;
     @Column(nullable=false, length=100) private String fotoTipo;
     @Column(nullable=false, columnDefinition="bytea") private byte[] foto;
@@ -40,5 +44,7 @@ public class AnuncioEntity {
     public boolean isSociavelCriancas(){return sociavelCriancas;} public boolean isSociavelAnimais(){return sociavelAnimais;}
     public boolean isVacinado(){return vacinado;} public boolean isHipoalergenico(){return hipoalergenico;}
     public String getDescricao(){return descricao;} public String getResponsavel(){return responsavel;} public String getWhatsapp(){return whatsapp;}
+    public boolean isCastrado(){return castrado;} public void setCastrado(boolean v){castrado=v;}
+    public String getSituacao(){return situacao;} public void setSituacao(String v){situacao=v;}
     public String getCidade(){return cidade;} public String getStatus(){return status;} public Instant getCriadoEm(){return criadoEm;} public String getFotoTipo(){return fotoTipo;} public byte[] getFoto(){return foto;}
 }

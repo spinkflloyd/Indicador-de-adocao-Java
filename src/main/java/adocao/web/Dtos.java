@@ -2,6 +2,7 @@ package adocao.web;
 
 import adocao.model.Animal;
 import adocao.model.Pessoa;
+import adocao.service.ItemCatalogo;
 import adocao.service.Verificacao;
 
 import java.util.List;
@@ -11,14 +12,25 @@ public final class Dtos {
 
     private Dtos() {}
 
+    /**
+     * Um animal para a página. origem é "abrigo" ou "comunidade"; fotoUrl só vem nos anúncios
+     * (para os do abrigo a página usa /fotos/nome.jpg); cidade e whatsapp só existem nos anúncios.
+     */
     public record AnimalDto(String nome, String especie, String raca, String porte,
                             String faixaEtaria, String energia,
                             boolean sociavelCriancas, boolean sociavelAnimais,
-                            boolean vacinado, boolean hipoalergenico) {
+                            boolean vacinado, boolean hipoalergenico,
+                            String origem, String fotoUrl, String descricao, String cidade,
+                            String whatsapp, boolean castrado) {
         public static AnimalDto de(Animal a) {
+            return de(ItemCatalogo.doAbrigo(a));
+        }
+        public static AnimalDto de(ItemCatalogo i) {
+            Animal a = i.animal();
             return new AnimalDto(a.nome(), a.especie().toString(), a.raca(), a.porte().toString(),
                 a.faixaEtaria().toString(), a.energia().toString(),
-                a.sociavelCriancas(), a.sociavelAnimais(), a.vacinado(), a.hipoalergenico());
+                a.sociavelCriancas(), a.sociavelAnimais(), a.vacinado(), a.hipoalergenico(),
+                i.origem(), i.fotoUrl(), i.descricao(), i.cidade(), i.whatsapp(), i.castrado());
         }
     }
 

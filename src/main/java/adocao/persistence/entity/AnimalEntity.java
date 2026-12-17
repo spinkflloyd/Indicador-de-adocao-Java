@@ -18,6 +18,11 @@ public class AnimalEntity {
     @Column(name = "sociavel_animais", nullable = false) private boolean sociavelAnimais;
     @Column(nullable = false) private boolean vacinado;
     @Column(nullable = false) private boolean hipoalergenico;
+    /** Informativo: não entra nas 7 regras. */
+    @Column(nullable = false, columnDefinition = "boolean not null default false") private boolean castrado;
+    @Column(length = 600) private String descricao;
+    /** DISPONIVEL, EM_PROCESSO ou ADOTADO. Só os DISPONIVEL aparecem no site. */
+    @Column(nullable = false, length = 20, columnDefinition = "varchar(20) not null default 'DISPONIVEL'") private String situacao = "DISPONIVEL";
 
     protected AnimalEntity() {}
     public AnimalEntity(String nome, Especie especie, String raca, Porte porte, FaixaEtaria faixaEtaria,
@@ -37,4 +42,7 @@ public class AnimalEntity {
     public boolean isSociavelAnimais(){return sociavelAnimais;} public void setSociavelAnimais(boolean v){sociavelAnimais=v;}
     public boolean isVacinado(){return vacinado;} public void setVacinado(boolean v){vacinado=v;}
     public boolean isHipoalergenico(){return hipoalergenico;} public void setHipoalergenico(boolean v){hipoalergenico=v;}
+    public boolean isCastrado(){return castrado;} public void setCastrado(boolean v){castrado=v;}
+    public String getDescricao(){return descricao;} public void setDescricao(String v){descricao=v;}
+    public String getSituacao(){return situacao;} public void setSituacao(String v){situacao=v;}
 }

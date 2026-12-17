@@ -4,4 +4,4 @@ package adocao.persistence.dto;
 public record AnuncioResumoDto(Long id, String nome, String especie, String raca, String porte, String faixaEtaria,
                                String energia, Boolean sociavelCriancas, Boolean sociavelAnimais, Boolean vacinado,
                                Boolean hipoalergenico, String descricao, String responsavel, String cidade,
-                               String whatsapp) {}
+                               String whatsapp, Boolean castrado, String situacao) {}

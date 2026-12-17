@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pata">
+  <rect width="64" height="64" rx="14" fill="#0B6B63"/>
+  <g fill="#fff">
+    <ellipse cx="20" cy="27" rx="5.2" ry="6.8" transform="rotate(-18 20 27)"/>
+    <ellipse cx="32" cy="20" rx="5.2" ry="7"/>
+    <ellipse cx="44" cy="27" rx="5.2" ry="6.8" transform="rotate(18 44 27)"/>
+    <path d="M32 31c-7.5 0-14 7.6-14 13.2 0 4 3.1 6.3 6.6 6.3 2.6 0 4.3-1.2 7.4-1.2s4.8 1.2 7.4 1.2c3.5 0 6.6-2.3 6.6-6.3C46 38.600 39.500 31 32 31z"/>
+  </g>
+</svg>

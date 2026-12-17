@@ -11,24 +11,32 @@ import adocao.model.Tempo;
 import adocao.persistence.entity.AnimalEntity;
 import adocao.persistence.entity.PessoaEntity;
 import adocao.persistence.repository.AnimalRepository;
+import adocao.persistence.repository.AnuncioRepository;
 import adocao.persistence.repository.PessoaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 
-/** Consulta os cadastros persistidos no PostgreSQL e os converte para os modelos usados pelas regras. */
+/**
+ * Consulta os cadastros persistidos no PostgreSQL e os converte para os modelos usados pelas regras.
+ * O catálogo reúne os animais do abrigo e os anúncios aprovados da comunidade; só os DISPONIVEL entram.
+ */
 @Service
 public class Abrigo {
     private final AnimalRepository animaisRepo;
     private final PessoaRepository pessoasRepo;
+    private final AnuncioRepository anunciosRepo;
     private final List<Animal> animaisTeste;
     private final List<Pessoa> pessoasTeste;
     @Autowired
-    public Abrigo(AnimalRepository animaisRepo, PessoaRepository pessoasRepo) { this.animaisRepo=animaisRepo; this.pessoasRepo=pessoasRepo; this.animaisTeste=null; this.pessoasTeste=null; }
+    public Abrigo(AnimalRepository animaisRepo, PessoaRepository pessoasRepo, AnuncioRepository anunciosRepo) { this.animaisRepo=animaisRepo; this.pessoasRepo=pessoasRepo; this.anunciosRepo=anunciosRepo; this.animaisTeste=null; this.pessoasTeste=null; }
     /** Construtor usado apenas pelos testes unitários das regras, sem subir o Spring ou o banco. */
     public Abrigo() {
-        this.animaisRepo=null; this.pessoasRepo=null;
+        this.animaisRepo=null; this.pessoasRepo=null; this.anunciosRepo=null;
         this.animaisTeste=List.of(
             new Animal("rex",Especie.CACHORRO,"pastor_alemao",Porte.GRANDE,FaixaEtaria.ADULTO,Energia.ALTA,true,false,true,false),
             new Animal("mel",Especie.CACHORRO,"labrador",Porte.MEDIO,FaixaEtaria.FILHOTE,Energia.MEDIA,true,true,true,false),
@@ -44,9 +52,21 @@ public class Abrigo {
             new Pessoa("carla",Moradia.CASA_PEQUENA,true,false,Tempo.MEDIO,false,false),
             new Pessoa("diego",Moradia.APARTAMENTO,false,false,Tempo.POUCO,true,true));
     }
-    public List<Animal> animais() { return animaisRepo==null ? animaisTeste : animaisRepo.findAllByOrderByIdAsc().stream().map(Abrigo::modelo).toList(); }
+    /** Animais disponíveis para adoção: abrigo (ordem de cadastro) e depois anúncios da comunidade. */
+    public List<ItemCatalogo> itens() {
+        if (animaisRepo==null) return animaisTeste.stream().map(ItemCatalogo::doAbrigo).toList();
+        List<AnimalEntity> todos = animaisRepo.findAllByOrderByIdAsc();
+        Set<String> nomes = new HashSet<>();
+        List<ItemCatalogo> abrigo = todos.stream().peek(e -> nomes.add(e.getNome().toLowerCase(Locale.ROOT)))
+            .filter(e -> SituacaoAdocao.DISPONIVEL.name().equals(e.getSituacao()))
+            .map(e -> new ItemCatalogo(modelo(e), ItemCatalogo.ABRIGO, null, e.getDescricao(), null, null, e.isCastrado()))
+            .toList();
+        return anunciosRepo==null ? abrigo : Catalogo.combinar(abrigo, nomes, anunciosRepo.listarAprovados());
+    }
+    public List<Animal> animais() { return itens().stream().map(ItemCatalogo::animal).toList(); }
     public List<Pessoa> pessoas() { return pessoasRepo==null ? pessoasTeste : pessoasRepo.findAllByOrderByIdAsc().stream().map(Abrigo::modelo).toList(); }
-    public Optional<Animal> animal(String nome) { return animaisRepo==null ? animaisTeste.stream().filter(a->a.nome().equalsIgnoreCase(nome)).findFirst() : animaisRepo.findByNomeIgnoreCase(nome).map(Abrigo::modelo); }
+    public Optional<ItemCatalogo> item(String nome) { return itens().stream().filter(i->i.animal().nome().equalsIgnoreCase(nome)).findFirst(); }
+    public Optional<Animal> animal(String nome) { return item(nome).map(ItemCatalogo::animal); }
     public Optional<Pessoa> pessoa(String nome) { return pessoasRepo==null ? pessoasTeste.stream().filter(p->p.nome().equalsIgnoreCase(nome)).findFirst() : pessoasRepo.findByNomeIgnoreCase(nome).map(Abrigo::modelo); }
     public static Animal modelo(AnimalEntity a) { return new Animal(a.getNome(),a.getEspecie(),a.getRaca(),a.getPorte(),a.getFaixaEtaria(),a.getEnergia(),a.isSociavelCriancas(),a.isSociavelAnimais(),a.isVacinado(),a.isHipoalergenico()); }
     public static Pessoa modelo(PessoaEntity p) { return new Pessoa(p.getNome(),p.getMoradia(),p.isCriancas(),p.isAnimais(),p.getTempo(),p.isAlergico(),p.isIniciante()); }

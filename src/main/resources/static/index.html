@@ -1,236 +1,324 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Indicação de animais para adoção</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --fundo:#EAF1F0; --tinta:#14262B; --suave:#4C6166; --verde:#0B6B63; --verde-escuro:#084A45;
-      --etiqueta:#F2B53B; --recusa:#B5412C; --linha:#C6D5D2; --branco:#FFFFFF;
-      --fonte:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1rem/1.5 var(--fonte)}
-    .pagina{max-width:980px;margin:0 auto;padding:28px 20px 64px}
-    h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
-    .intro{margin:0 0 24px;max-width:58ch;color:var(--suave)}
-    h2{font-size:1.25rem;margin:0 0 12px}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicação de animais para adoção</title>
+<!--META-->
+<meta name="description" content="Conte como é a sua casa e a sua rotina e descubra quais animais combinam com você.">
+<meta name="theme-color" content="#0B6B63">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#EAF1F0; --tinta:#14262B; --suave:#4C6166; --verde:#0B6B63; --verde-escuro:#084A45;
+  --etiqueta:#F2B53B; --recusa:#B5412C; --linha:#C6D5D2; --branco:#FFFFFF;
+  --fonte:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1rem/1.5 var(--fonte)}
+.pagina{max-width:980px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+.intro{margin:0 0 24px;max-width:58ch;color:var(--suave)}
+h2{font-size:1.25rem;margin:0 0 12px}
 
-    .topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);box-shadow:0 4px 18px rgba(20,38,43,.06)}
-    nav[role=tablist]{display:flex;flex-wrap:nowrap;gap:6px;width:100%;margin:0;padding:10px clamp(16px,3vw,40px);overflow-x:auto;scrollbar-width:thin}
-    nav button{flex:1 0 auto;white-space:nowrap;text-align:center}
-    .pagina{padding-top:28px}
-    nav button{font:600 .94rem var(--fonte);color:var(--suave);background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 13px;cursor:pointer;transition:background .22s ease,color .22s ease,transform .22s ease,border-color .22s ease}
-    nav button[aria-selected=true]{color:#fff;background:var(--verde);border-color:var(--verde);box-shadow:0 5px 13px rgba(11,107,99,.18)}
-    nav button:hover{color:var(--verde-escuro);background:#e2efec;transform:translateY(-1px)}
-    nav button[aria-selected=true]:hover{color:#fff;background:var(--verde-escuro)}
-    main > section:not([hidden]){animation:abaEntrada .34s cubic-bezier(.2,.7,.25,1) both}
-    @keyframes abaEntrada{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-    :focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);box-shadow:0 4px 18px rgba(20,38,43,.06)}
+nav[role=tablist]{display:flex;flex-wrap:nowrap;gap:6px;width:100%;margin:0;padding:10px clamp(16px,3vw,40px);overflow-x:auto;scrollbar-width:thin}
+nav button{flex:1 0 auto;white-space:nowrap;text-align:center}
+.pagina{padding-top:28px}
+nav button{font:600 .94rem var(--fonte);color:var(--suave);background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 13px;cursor:pointer;transition:background .22s ease,color .22s ease,transform .22s ease,border-color .22s ease}
+nav button[aria-selected=true]{color:#fff;background:var(--verde);border-color:var(--verde);box-shadow:0 5px 13px rgba(11,107,99,.18)}
+nav button:hover{color:var(--verde-escuro);background:#e2efec;transform:translateY(-1px)}
+nav button[aria-selected=true]:hover{color:#fff;background:var(--verde-escuro)}
+main > section:not([hidden]){animation:abaEntrada .34s cubic-bezier(.2,.7,.25,1) both}
+@keyframes abaEntrada{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
 
-    form.painel{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 20px;align-items:end}
-    label{display:grid;gap:4px;font-weight:600;font-size:.95rem}
-    select{font:400 1rem var(--fonte);padding:9px 10px;border:1px solid var(--linha);border-radius:8px;background:var(--branco);color:var(--tinta)}
-    button.acao{font:600 1rem var(--fonte);background:var(--verde);color:#fff;border:0;border-radius:8px;padding:11px 20px;cursor:pointer}
-    button.acao:hover{background:var(--verde-escuro)}
-    .acoes{grid-column:1/-1}
+form.painel{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 20px;align-items:end}
+label{display:grid;gap:4px;font-weight:600;font-size:.95rem}
+select{font:400 1rem var(--fonte);padding:9px 10px;border:1px solid var(--linha);border-radius:8px;background:var(--branco);color:var(--tinta)}
+button.acao{font:600 1rem var(--fonte);background:var(--verde);color:#fff;border:0;border-radius:8px;padding:11px 20px;cursor:pointer}
+button.acao:hover{background:var(--verde-escuro)}
+.acoes{grid-column:1/-1}
 
-    .msg{margin:24px 0 14px;font-weight:600}
-    .erro{color:var(--recusa);font-weight:600;margin:16px 0}
-    .vazio{color:var(--suave)}
+.msg{margin:24px 0 14px;font-weight:600}
+.erro{color:var(--recusa);font-weight:600;margin:16px 0}
+.vazio{color:var(--suave)}
 
-    .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-    .tag{background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
-    .tag header{background:var(--etiqueta);padding:28px 16px 12px;position:relative}
-    .tag header::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--fundo);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
-    .tag h3{margin:0;font-size:1.6rem;font-weight:800;text-transform:capitalize;letter-spacing:-.01em}
-    .tag .sub{margin:0;font-size:.9rem}
-    .tag .corpo{padding:12px 16px 16px}
-    .tag ul{list-style:none;margin:0;padding:0}
-    .tag .fatos{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px;font-size:.9rem;color:var(--suave)}
-    .tag .sinais li{font-size:.9rem;padding:1px 0}
-    .sinais li::before{display:inline-block;width:1.3em;font-weight:800}
-    .sinais li.ok{color:var(--verde-escuro)} .sinais li.ok::before{content:"✓"}
-    .sinais li.nao{color:var(--recusa)} .sinais li.nao::before{content:"✗"}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.tag{background:var(--branco);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.tag header{background:var(--etiqueta);padding:28px 16px 12px;position:relative}
+.tag header::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--fundo);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.tag h3{margin:0;font-size:1.6rem;font-weight:800;text-transform:capitalize;letter-spacing:-.01em}
+.tag .sub{margin:0;font-size:.9rem}
+.tag .corpo{padding:12px 16px 16px}
+.tag ul{list-style:none;margin:0;padding:0}
+.tag .fatos{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px;font-size:.9rem;color:var(--suave)}
+.tag .sinais li{font-size:.9rem;padding:1px 0}
+.sinais li::before{display:inline-block;width:1.3em;font-weight:800}
+.sinais li.ok{color:var(--verde-escuro)} .sinais li.ok::before{content:"✓"}
+.sinais li.nao{color:var(--recusa)} .sinais li.nao::before{content:"✗"}
 
-    .perfil{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:16px 18px;margin-bottom:14px}
-    .perfil h3{margin:0 0 4px;font-size:1.3rem;text-transform:capitalize}
-    .perfil p{margin:4px 0}
-    .perfil .rotulo{color:var(--suave)}
+.perfil{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.perfil h3{margin:0 0 4px;font-size:1.3rem;text-transform:capitalize}
+.perfil p{margin:4px 0}
+.perfil .rotulo{color:var(--suave)}
 
-    .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
-    .resposta{background:var(--branco);border:1px solid var(--linha);border-left:6px solid var(--verde);border-radius:10px;padding:14px 18px;margin-top:20px}
-    .resposta.recusa{border-left-color:var(--recusa)}
-    .resposta ul{margin:8px 0 0;padding-left:20px}
-    .exemplo{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px 18px;margin-bottom:12px}
-    .exemplo h3{font-size:1rem;margin:0 0 6px}
-    .exemplo p{margin:2px 0}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.resposta{background:var(--branco);border:1px solid var(--linha);border-left:6px solid var(--verde);border-radius:10px;padding:14px 18px;margin-top:20px}
+.resposta.recusa{border-left-color:var(--recusa)}
+.resposta ul{margin:8px 0 0;padding-left:20px}
+.exemplo{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.exemplo h3{font-size:1rem;margin:0 0 6px}
+.exemplo p{margin:2px 0}
 
-    .sec{margin-top:36px}
-    .analises{margin-top:8px}
-    .analise{background:var(--branco);border:1px solid var(--linha);border-radius:12px;margin-bottom:8px}
-    .analise.indicado{border-color:var(--verde)}
-    .analise summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 16px;cursor:pointer;list-style:none}
-    .analise summary::-webkit-details-marker{display:none}
-    .analise summary::before{content:"▸";color:var(--suave)}
-    .analise[open] summary::before{content:"▾"}
-    .analise summary strong{font-size:1.1rem;text-transform:capitalize}
-    .analise .quem{color:var(--suave);font-size:.9rem}
-    .selo{font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:999px;margin-left:auto}
-    .selo.ok{background:#D5EEEA;color:var(--verde-escuro)}
-    .selo.nao{background:#F6DDD7;color:var(--recusa)}
-    .regras{list-style:none;margin:0;padding:4px 16px 14px}
-    .regras li{padding:6px 0;border-top:1px solid var(--linha)}
-    .regras li::before{display:inline-block;width:1.4em;font-weight:800}
-    .regras li.ok::before{content:"✓";color:var(--verde-escuro)}
-    .regras li.nao::before{content:"✗";color:var(--recusa)}
-    .regras li.nao{color:var(--recusa)}
-    .regras strong{margin-right:6px}
+.sec{margin-top:36px}
+.analises{margin-top:8px}
+.analise{background:var(--branco);border:1px solid var(--linha);border-radius:12px;margin-bottom:8px}
+.analise.indicado{border-color:var(--verde)}
+.analise summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 16px;cursor:pointer;list-style:none}
+.analise summary::-webkit-details-marker{display:none}
+.analise summary::before{content:"▸";color:var(--suave)}
+.analise[open] summary::before{content:"▾"}
+.analise summary strong{font-size:1.1rem;text-transform:capitalize}
+.analise .quem{color:var(--suave);font-size:.9rem}
+.selo{font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:999px;margin-left:auto}
+.selo.ok{background:#D5EEEA;color:var(--verde-escuro)}
+.selo.nao{background:#F6DDD7;color:var(--recusa)}
+.regras{list-style:none;margin:0;padding:4px 16px 14px}
+.regras li{padding:6px 0;border-top:1px solid var(--linha)}
+.regras li::before{display:inline-block;width:1.4em;font-weight:800}
+.regras li.ok::before{content:"✓";color:var(--verde-escuro)}
+.regras li.nao::before{content:"✗";color:var(--recusa)}
+.regras li.nao{color:var(--recusa)}
+.regras strong{margin-right:6px}
 
-    .texto{max-width:68ch;color:var(--suave);margin:0 0 20px}
-    .regras-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-    .regra{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:16px 18px}
-    .regra .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--etiqueta);font-weight:800;margin-bottom:8px}
-    .regra h3{margin:0 0 6px;font-size:1.1rem}
-    .regra p{margin:0 0 8px}
-    .regra .ex{font-size:.92rem;color:var(--suave);border-left:3px solid var(--etiqueta);padding-left:10px;margin:0}
-    .tabela-wrap{overflow-x:auto}
-    table.niveis{border-collapse:collapse;background:var(--branco);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
-    table.niveis th,table.niveis td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--linha)}
-    table.niveis th{background:var(--fundo);font-size:.9rem}
-    .final{background:var(--branco);border:1px solid var(--linha);border-left:6px solid var(--verde);border-radius:10px;padding:14px 18px;margin-top:28px}
+.texto{max-width:68ch;color:var(--suave);margin:0 0 20px}
+.regras-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.regra{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:16px 18px}
+.regra .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--etiqueta);font-weight:800;margin-bottom:8px}
+.regra h3{margin:0 0 6px;font-size:1.1rem}
+.regra p{margin:0 0 8px}
+.regra .ex{font-size:.92rem;color:var(--suave);border-left:3px solid var(--etiqueta);padding-left:10px;margin:0}
+.tabela-wrap{overflow-x:auto}
+table.niveis{border-collapse:collapse;background:var(--branco);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+table.niveis th,table.niveis td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--linha)}
+table.niveis th{background:var(--fundo);font-size:.9rem}
+.final{background:var(--branco);border:1px solid var(--linha);border-left:6px solid var(--verde);border-radius:10px;padding:14px 18px;margin-top:28px}
 
-    .foto{aspect-ratio:1/1;background:var(--fundo);overflow:hidden}
-    .foto img,.foto svg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-    .interesse-btn{margin-top:12px;width:100%;font:600 .95rem var(--fonte);color:var(--verde-escuro);background:var(--branco);border:2px solid var(--verde);border-radius:8px;padding:8px 12px;cursor:pointer}
-    .interesse-btn:hover{background:var(--verde);color:#fff}
-    .botao-anunciar{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;box-shadow:0 6px 16px rgba(11,107,99,.16);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
-    .botao-anunciar:hover{background:var(--verde-escuro);transform:translateY(-2px);box-shadow:0 9px 20px rgba(11,107,99,.22)}
-    .rodape{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:46px;padding-top:18px;border-top:1px solid var(--linha);color:var(--suave);font-size:.9rem}
-    .rodape a{color:var(--verde-escuro);font-weight:700}
+.foto{aspect-ratio:1/1;background:var(--fundo);overflow:hidden}
+.foto img,.foto svg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.interesse-btn{margin-top:12px;width:100%;font:600 .95rem var(--fonte);color:var(--verde-escuro);background:var(--branco);border:2px solid var(--verde);border-radius:8px;padding:8px 12px;cursor:pointer}
+.interesse-btn:hover{background:var(--verde);color:#fff}
+.botao-anunciar{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;box-shadow:0 6px 16px rgba(11,107,99,.16);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.botao-anunciar:hover{background:var(--verde-escuro);transform:translateY(-2px);box-shadow:0 9px 20px rgba(11,107,99,.22)}
+.rodape{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:46px;padding-top:18px;border-top:1px solid var(--linha);color:var(--suave);font-size:.9rem}
+.rodape a{color:var(--verde-escuro);font-weight:700}
 
-    input[type=search],input[type=text],textarea{font:400 1rem var(--fonte);padding:9px 10px;border:1px solid var(--linha);border-radius:8px;background:var(--branco);color:var(--tinta);width:100%}
-    textarea{min-height:90px;resize:vertical}
-    label.check{display:flex;align-items:center;gap:8px;font-weight:600}
-    label.check input{width:18px;height:18px}
-    button.leve{font:600 .95rem var(--fonte);background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer;padding:11px 8px}
-    .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-    .filtros{margin-bottom:12px}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--verde-escuro);font-weight:700;padding:10px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:12px}
+.banner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;max-width:min(520px,calc(100% - 24px));background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:600;text-align:center}
+.banner[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;max-width:min(520px,calc(100% - 24px));background:var(--verde-escuro);color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:600;text-align:center;word-break:break-all}
+.selo-origem{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--verde-escuro);color:#fff}
+.descricao{margin:10px 0 0;font-size:.9rem;color:var(--suave);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.botoes{display:grid;gap:8px;margin-top:12px}
+.botoes .interesse-btn{margin-top:0}
+a.interesse-btn{display:block;text-align:center;text-decoration:none}
+button.compartilhar{font:600 .9rem var(--fonte);background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer;padding:6px}
+.tag.destaque{outline:4px solid var(--etiqueta);outline-offset:3px}
+.links-cartao{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px}
+.especies{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+button.pilula{font:600 1rem var(--fonte);color:var(--verde-escuro);background:var(--branco);border:2px solid var(--verde);border-radius:999px;padding:8px 20px;cursor:pointer}
+button.pilula[aria-pressed=true]{background:var(--verde);color:#fff}
+.sub-titulo{margin:6px 0 10px;font-size:1.1rem;text-transform:capitalize}
+details.cuidado{background:var(--branco);border:1px solid var(--linha);border-radius:12px;margin-bottom:8px}
+details.cuidado.alerta{border-left:6px solid var(--recusa)}
+details.cuidado summary{padding:12px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+details.cuidado summary::-webkit-details-marker{display:none}
+details.cuidado summary::before{content:"▸";color:var(--suave)}
+details.cuidado[open] summary::before{content:"▾"}
+.cuidado-corpo{padding:0 16px 14px}
+.cuidado-corpo ul{margin:0 0 10px;padding-left:20px}
+.cuidado-corpo li{margin:5px 0}
+.cuidado-corpo .tabela-wrap{margin:4px 0 10px}
+table.vacinas td:first-child{white-space:nowrap;font-weight:600}
+.clinicas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-bottom:14px}
+.clinica{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:14px 16px}
+.clinica h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere}
+.clinica-topo{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.distancia{flex:none;font-size:.85rem;font-weight:700;background:var(--etiqueta);padding:2px 10px;border-radius:999px}
+.clinica p{margin:6px 0;font-size:.92rem;overflow-wrap:anywhere}
+.clinica-end{color:var(--suave)}
+.clinica-acoes{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.clinica-acoes .interesse-btn{width:auto;padding:8px 16px}
+.clinica a,.aviso-link a,.fontes a{color:var(--verde-escuro);font-weight:600}
+.fontes{padding-left:20px}.fontes li{margin:4px 0}
+.aviso-link{background:#FFF4D6;border:1px solid var(--etiqueta);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-weight:600}
 
-    table.comparar{border-collapse:collapse;background:var(--branco);border:1px solid var(--linha);width:100%;min-width:520px}
-    table.comparar th,table.comparar td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--linha);vertical-align:top}
-    table.comparar thead th{text-align:center;width:36%}
-    table.comparar thead th .foto{width:180px;max-width:100%;margin:0 auto 8px;border-radius:10px}
-    table.comparar thead h3{margin:0;text-transform:capitalize;font-size:1.3rem}
-    table.comparar tbody th{width:28%;font-weight:600;color:var(--suave)}
-    table.comparar tr.dif td{background:#FFF4D6;font-weight:600}
+@media(max-width:640px){
+  .pagina{padding:20px 14px 48px}
+  .intro{margin-bottom:16px}
+  nav button{padding:9px 11px;font-size:.88rem}
+  form.painel{padding:14px;grid-template-columns:1fr}
+  .duas,.regras-grade{grid-template-columns:1fr;gap:20px}
+  .grade{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+  table.comparar{min-width:460px}
+  table.comparar th,table.comparar td{padding:8px 10px}
+  table.comparar thead th .foto{width:120px}
+  .analise summary{padding:10px 12px}
+  .selo{margin-left:0}
+  .rodape{margin-top:32px}
+  .botao-anunciar{width:100%;justify-content:center}
+}
 
-    dialog.interesse{border:0;border-radius:14px;padding:22px;width:min(440px,calc(100% - 32px));color:var(--tinta);font-family:var(--fonte)}
-    dialog.interesse::backdrop{background:rgba(20,38,43,.55)}
-    dialog.interesse h2{margin:0 0 4px;text-transform:none}
-    dialog.interesse form{display:grid;gap:14px;margin-top:12px}
-    dialog.interesse .sub{margin:0;color:var(--suave)}
-  </style>
+input[type=search],input[type=text],textarea{font:400 1rem var(--fonte);padding:9px 10px;border:1px solid var(--linha);border-radius:8px;background:var(--branco);color:var(--tinta);width:100%}
+textarea{min-height:90px;resize:vertical}
+label.check{display:flex;align-items:center;gap:8px;font-weight:600}
+label.check input{width:18px;height:18px}
+button.leve{font:600 .95rem var(--fonte);background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer;padding:11px 8px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.filtros{margin-bottom:12px}
+
+table.comparar{border-collapse:collapse;background:var(--branco);border:1px solid var(--linha);width:100%;min-width:520px}
+table.comparar th,table.comparar td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--linha);vertical-align:top}
+table.comparar thead th{text-align:center;width:36%}
+table.comparar thead th .foto{width:180px;max-width:100%;margin:0 auto 8px;border-radius:10px}
+table.comparar thead h3{margin:0;text-transform:capitalize;font-size:1.3rem}
+table.comparar tbody th{width:28%;font-weight:600;color:var(--suave)}
+table.comparar tr.dif td{background:#FFF4D6;font-weight:600}
+
+dialog.interesse{border:0;border-radius:14px;padding:22px;width:min(440px,calc(100% - 32px));color:var(--tinta);font-family:var(--fonte)}
+dialog.interesse::backdrop{background:rgba(20,38,43,.55)}
+dialog.interesse h2{margin:0 0 4px;text-transform:none}
+dialog.interesse form{display:grid;gap:14px;margin-top:12px}
+dialog.interesse .sub{margin:0;color:var(--suave)}
+</style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <nav role="tablist" aria-label="Seções">
-    <button role="tab" data-alvo="buscar" aria-selected="true">Buscar um animal</button>
-    <button role="tab" data-alvo="comofunciona" aria-selected="false">Como funciona</button>
-    <button role="tab" data-alvo="abrigo" aria-selected="false">Animais do abrigo</button>
-    <button role="tab" data-alvo="comparar" aria-selected="false">Comparar animais</button>
-    <button role="tab" data-alvo="perfis" aria-selected="false">Perfis cadastrados</button>
-    <button role="tab" data-alvo="destaques" aria-selected="false">Prioridade e saúde</button>
-    <button role="tab" data-alvo="anuncios-publicos" aria-selected="false">Anunciar animal</button>
-    <button role="tab" data-alvo="explicar" aria-selected="false">Por que não?</button>
-    <button role="tab" data-alvo="exemplos" aria-selected="false">Exemplos</button>
+    <button role="tab" id="aba-buscar" aria-controls="buscar" data-alvo="buscar" aria-selected="true">Buscar um animal</button>
+    <button role="tab" id="aba-comofunciona" aria-controls="comofunciona" data-alvo="comofunciona" aria-selected="false" tabindex="-1">Como funciona</button>
+    <button role="tab" id="aba-abrigo" aria-controls="abrigo" data-alvo="abrigo" aria-selected="false" tabindex="-1">Animais disponíveis</button>
+    <button role="tab" id="aba-comparar" aria-controls="comparar" data-alvo="comparar" aria-selected="false" tabindex="-1">Comparar animais</button>
+    <button role="tab" id="aba-cuidados" aria-controls="cuidados" data-alvo="cuidados" aria-selected="false" tabindex="-1">Cuidados e veterinários</button>
+    <button role="tab" id="aba-perfis" aria-controls="perfis" data-alvo="perfis" aria-selected="false" tabindex="-1">Perfis cadastrados</button>
+    <button role="tab" id="aba-destaques" aria-controls="destaques" data-alvo="destaques" aria-selected="false" tabindex="-1">Prioridade e saúde</button>
+    <button role="tab" id="aba-anuncios-publicos" aria-controls="anuncios-publicos" data-alvo="anuncios-publicos" aria-selected="false" tabindex="-1">Anunciar animal</button>
+    <button role="tab" id="aba-explicar" aria-controls="explicar" data-alvo="explicar" aria-selected="false" tabindex="-1">Por que não?</button>
+    <button role="tab" id="aba-exemplos" aria-controls="exemplos" data-alvo="exemplos" aria-selected="false" tabindex="-1">Exemplos</button>
   </nav>
 </header>
-<main class="pagina">
+<main class="pagina" id="conteudo">
   <h1>Indicação de animais para adoção</h1>
-  <p class="intro">Conte como é a sua casa e a sua rotina. O sistema indica os animais do abrigo que combinam com você e explica por que um animal não foi indicado.</p>
+  <p class="intro">Conte como é a sua casa e a sua rotina. O sistema indica os animais disponíveis que combinam com você e explica por que um animal não foi indicado.</p>
   <p class="intro">Conheça os animais, descubra combinações e ajude um novo amigo a encontrar um lar.</p>
 
 
-  <section id="buscar"></section>
-  <section id="comofunciona" hidden></section>
-  <section id="abrigo" hidden></section>
-  <section id="comparar" hidden></section>
-  <section id="perfis" hidden></section>
-  <section id="destaques" hidden></section>
-  <section id="anuncios-publicos" hidden>
+  <section id="buscar" role="tabpanel" aria-labelledby="aba-buscar" tabindex="-1"></section>
+  <section id="comofunciona" role="tabpanel" aria-labelledby="aba-comofunciona" hidden tabindex="-1"></section>
+  <section id="abrigo" role="tabpanel" aria-labelledby="aba-abrigo" hidden tabindex="-1"></section>
+  <section id="comparar" role="tabpanel" aria-labelledby="aba-comparar" hidden tabindex="-1"></section>
+  <section id="cuidados" role="tabpanel" aria-labelledby="aba-cuidados" hidden tabindex="-1"></section>
+  <section id="perfis" role="tabpanel" aria-labelledby="aba-perfis" hidden tabindex="-1"></section>
+  <section id="destaques" role="tabpanel" aria-labelledby="aba-destaques" hidden tabindex="-1"></section>
+  <section id="anuncios-publicos" role="tabpanel" aria-labelledby="aba-anuncios-publicos" hidden tabindex="-1">
     <div class="perfil">
       <h2>Anuncie um animal para adoção</h2>
       <p class="texto">Qualquer pessoa pode divulgar um animal que precisa de um lar. Preencha as informações, envie uma foto e o anúncio será publicado automaticamente.</p>
       <a class="botao-anunciar" href="/anunciar.html">＋ Publicar um anúncio</a>
     </div>
     <h2 class="sec">Anúncios da comunidade</h2>
-    <p class="texto">Conheça os animais anunciados por pessoas da comunidade e entre em contato diretamente pelo WhatsApp.</p>
+    <p class="texto">Conheça os animais anunciados por pessoas da comunidade e entre em contato diretamente pelo WhatsApp. Eles também entram na busca, na comparação e no checklist.</p>
     <div id="grade-anuncios" class="grade"><p class="vazio">Carregando anúncios...</p></div>
   </section>
-  <section id="explicar" hidden></section>
-  <section id="exemplos" hidden></section>
-  <footer class="rodape"><a href="/admin.html">Área administrativa</a><span>·</span><span>Indicação de animais para adoção</span></footer>
+  <section id="explicar" role="tabpanel" aria-labelledby="aba-explicar" hidden tabindex="-1"></section>
+  <section id="exemplos" role="tabpanel" aria-labelledby="aba-exemplos" hidden tabindex="-1"></section>
+  <footer class="rodape"><a href="/privacidade.html">Privacidade</a><span>·</span><a href="/swagger-ui.html">API</a><span>·</span><a href="/admin.html">Área administrativa</a><span>·</span><span>Indicação de animais para adoção</span></footer>
 </main>
 
+<script src="/cuidados.js"></script>
 <script>
-  // ---------- utilitários ----------
-  function h(tag, props, ...filhos) {
-    const e = document.createElement(tag);
-    for (const [k, v] of Object.entries(props || {})) {
-      if (k === 'class') e.className = v;
-      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
-      else e.setAttribute(k, v);
-    }
-    for (const f of filhos.flat()) {
-      if (f == null) continue;
-      e.append(f.nodeType ? f : document.createTextNode(f));
-    }
-    return e;
+// ---------- utilitários ----------
+function h(tag, props, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
   }
-  const bonito = s => String(s).replaceAll('_', ' ');
-  const lista = nomes => nomes.length ? nomes.join(', ') : 'ninguém';
+  for (const f of filhos.flat()) {
+    if (f == null) continue;
+    e.append(f.nodeType ? f : document.createTextNode(f));
+  }
+  return e;
+}
+const bonito = s => String(s).replaceAll('_', ' ');
+const maiuscula = s => s.charAt(0).toUpperCase() + s.slice(1);
+const lista = nomes => nomes.length ? nomes.join(', ') : 'ninguém';
 
-  async function api(url, opcoes) {
+// No plano gratuito o servidor dorme quando ninguém acessa. Se a resposta demorar, avisa o visitante.
+const banner = h('div', { class: 'banner', role: 'status', hidden: '' },
+  'Acordando o servidor… na primeira visita isso pode levar até 1 minuto.');
+document.body.append(banner);
+let pendentes = 0, relogio = null;
+
+async function api(url, opcoes) {
+  pendentes++;
+  if (!relogio) relogio = setTimeout(() => { banner.hidden = false; }, 3500);
+  try {
     const r = await fetch(url, opcoes);
     if (!r.ok) {
       let msg = 'Erro ' + r.status;
       try { msg = (await r.json()).message || msg; } catch (_) {}
       throw new Error(msg);
     }
-    return r.json();
+    return await r.json();
+  } finally {
+    pendentes--;
+    if (pendentes === 0) { clearTimeout(relogio); relogio = null; banner.hidden = true; }
   }
-  function erro(e) { return h('p', { class: 'erro', role: 'alert' }, e.message); }
+}
+const seg = s => encodeURIComponent(s);
 
-  // ---------- foto ou ilustração do animal ----------
-  const ROTULOS = { medio: 'médio', media: 'média' };
-  const rot = s => ROTULOS[s] || s;
+let aviso = null;
+function toast(texto) {
+  aviso?.remove();
+  aviso = h('div', { class: 'toast', role: 'status' }, texto);
+  document.body.append(aviso);
+  setTimeout(() => aviso?.remove(), 4500);
+}
+function erro(e) { return h('p', { class: 'erro', role: 'alert' }, e.message); }
 
-  const PALETAS = [
-    ['#C98E5B', '#9A6538', '#F2DDC2'], ['#E7D3B5', '#C4A77C', '#FFF6E6'], ['#6F7A82', '#4B545A', '#C9D0D4'],
-    ['#D9A441', '#A8761B', '#F7E3B0'], ['#EDEDEA', '#BDBDB6', '#FFFFFF'], ['#4A4A4A', '#2B2B2B', '#8E8E8E']
-  ];
+// ---------- foto ou ilustração do animal ----------
+const ROTULOS = { medio: 'médio', media: 'média' };
+const rot = s => ROTULOS[s] || s;
 
-  function avatar(a) {
-    let soma = 0;
-    for (const c of a.nome) soma += c.charCodeAt(0);
-    const [pelo, escuro, claro] = PALETAS[soma % PALETAS.length];
-    const olhos = '<circle cx="82" cy="70" r="5" fill="#1d1d1d"/><circle cx="118" cy="70" r="5" fill="#1d1d1d"/>';
-    const desenhos = {
-      cachorro:
-              `<ellipse cx="56" cy="72" rx="21" ry="38" fill="${escuro}" transform="rotate(14 56 72)"/>
+const PALETAS = [
+  ['#C98E5B', '#9A6538', '#F2DDC2'], ['#E7D3B5', '#C4A77C', '#FFF6E6'], ['#6F7A82', '#4B545A', '#C9D0D4'],
+  ['#D9A441', '#A8761B', '#F7E3B0'], ['#EDEDEA', '#BDBDB6', '#FFFFFF'], ['#4A4A4A', '#2B2B2B', '#8E8E8E']
+];
+
+function avatar(a) {
+  let soma = 0;
+  for (const c of a.nome) soma += c.charCodeAt(0);
+  const [pelo, escuro, claro] = PALETAS[soma % PALETAS.length];
+  const olhos = '<circle cx="82" cy="70" r="5" fill="#1d1d1d"/><circle cx="118" cy="70" r="5" fill="#1d1d1d"/>';
+  const desenhos = {
+    cachorro:
+      `<ellipse cx="56" cy="72" rx="21" ry="38" fill="${escuro}" transform="rotate(14 56 72)"/>
        <ellipse cx="144" cy="72" rx="21" ry="38" fill="${escuro}" transform="rotate(-14 144 72)"/>
        <circle cx="100" cy="80" r="46" fill="${pelo}"/>
        <ellipse cx="100" cy="100" rx="23" ry="17" fill="${claro}"/>${olhos}
        <ellipse cx="100" cy="91" rx="8" ry="6" fill="#1d1d1d"/>
        <path d="M100 97v7M100 104q-8 8-16 2M100 104q8 8 16 2" stroke="#1d1d1d" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
-      gato:
-              `<polygon points="56,64 60,16 98,44" fill="${pelo}"/><polygon points="144,64 140,16 102,44" fill="${pelo}"/>
+    gato:
+      `<polygon points="56,64 60,16 98,44" fill="${pelo}"/><polygon points="144,64 140,16 102,44" fill="${pelo}"/>
        <polygon points="66,54 68,30 88,44" fill="#F3B7B7"/><polygon points="134,54 132,30 112,44" fill="#F3B7B7"/>
        <ellipse cx="100" cy="84" rx="47" ry="41" fill="${pelo}"/>
        <ellipse cx="82" cy="76" rx="6" ry="8" fill="#9BD07A"/><ellipse cx="118" cy="76" rx="6" ry="8" fill="#9BD07A"/>
@@ -238,8 +326,8 @@
        <polygon points="94,92 106,92 100,99" fill="#E58C8C"/>
        <path d="M100 99q-6 8-13 4M100 99q6 8 13 4" stroke="#1d1d1d" stroke-width="2" fill="none" stroke-linecap="round"/>
        <path d="M62 92l-24-4M62 100l-24 4M138 92l24-4M138 100l24 4" stroke="${escuro}" stroke-width="2" stroke-linecap="round"/>`,
-      coelho:
-              `<ellipse cx="78" cy="38" rx="14" ry="38" fill="${pelo}"/><ellipse cx="122" cy="38" rx="14" ry="38" fill="${pelo}"/>
+    coelho:
+      `<ellipse cx="78" cy="38" rx="14" ry="38" fill="${pelo}"/><ellipse cx="122" cy="38" rx="14" ry="38" fill="${pelo}"/>
        <ellipse cx="78" cy="40" rx="6" ry="28" fill="#F3B7B7"/><ellipse cx="122" cy="40" rx="6" ry="28" fill="#F3B7B7"/>
        <circle cx="100" cy="94" r="40" fill="${pelo}"/>
        <ellipse cx="100" cy="106" rx="19" ry="14" fill="${claro}"/>
@@ -247,436 +335,503 @@
        <ellipse cx="100" cy="98" rx="5" ry="4" fill="#E58C8C"/>
        <path d="M100 102v5M100 107q-6 6-12 2M100 107q6 6 12 2" stroke="#1d1d1d" stroke-width="2" fill="none" stroke-linecap="round"/>
        <rect x="96" y="108" width="8" height="8" rx="2" fill="#fff" stroke="#bbb"/>`
-    };
-    const caixa = document.createElement('div');
-    caixa.innerHTML = `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de ${a.especie}" xmlns="http://www.w3.org/2000/svg">
+  };
+  const caixa = document.createElement('div');
+  caixa.innerHTML = `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração de ${a.especie}" xmlns="http://www.w3.org/2000/svg">
     <rect width="200" height="150" fill="#DCE9E6"/>${desenhos[a.especie] || desenhos.cachorro}</svg>`;
-    return caixa.firstElementChild;
+  return caixa.firstElementChild;
+}
+
+// Anúncios trazem a própria foto (fotoUrl). Os do abrigo usam /fotos/<nome>.jpg (ou .png, .webp);
+// se nada existir, mostra a ilustração.
+function foto(a) {
+  const extensoes = a.fotoUrl ? [] : ['jpg', 'png', 'webp'];
+  let i = 0;
+  const caixa = h('div', { class: 'foto' });
+  const img = h('img', { alt: `Foto de ${a.nome}`, loading: 'lazy',
+    src: a.fotoUrl || `/fotos/${seg(a.nome)}.${extensoes[0]}` });
+  img.addEventListener('error', () => {
+    i++;
+    if (i < extensoes.length) img.src = `/fotos/${seg(a.nome)}.${extensoes[i]}`;
+    else caixa.replaceChildren(avatar(a));
+  });
+  caixa.append(img);
+  return caixa;
+}
+
+// ---------- cartão do animal (etiqueta de coleira) ----------
+function sinal(ok, sim, nao) { return h('li', { class: ok ? 'ok' : 'nao' }, ok ? sim : nao); }
+// O servidor guarda DDD + número; anúncios antigos podem já ter o 55 do país.
+const numeroWhatsapp = n => (n.length >= 12 && n.startsWith('55') ? n : '55' + n);
+
+const linkDoAnimal = a => `${location.origin}/animal/${seg(a.nome)}`;
+
+async function compartilhar(a) {
+  const dados = { title: `${maiuscula(a.nome)} está para adoção`,
+    text: `Conheça ${a.nome}, ${a.especie} para adoção.`, url: linkDoAnimal(a) };
+  if (navigator.share) {
+    try { await navigator.share(dados); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
+  try { await navigator.clipboard.writeText(dados.url); toast('Link copiado!'); }
+  catch (_) { toast(dados.url); }
+}
 
-  // Usa /fotos/<nome>.jpg (ou .png, .webp) se existir; senão mostra a ilustração.
-  function foto(a) {
-    const extensoes = ['jpg', 'png', 'webp'];
-    let i = 0;
-    const caixa = h('div', { class: 'foto' });
-    const img = h('img', { alt: `Foto de ${a.nome}`, loading: 'lazy', src: `/fotos/${a.nome}.${extensoes[0]}` });
-    img.addEventListener('error', () => {
-      i++;
-      if (i < extensoes.length) img.src = `/fotos/${a.nome}.${extensoes[i]}`;
-      else caixa.replaceChildren(avatar(a));
-    });
-    caixa.append(img);
-    return caixa;
+// Animal do abrigo: formulário "Tenho interesse". Anúncio da comunidade: WhatsApp do responsável.
+function botaoContato(a) {
+  if (a.origem === 'comunidade') {
+    const msg = `Olá! Vi o anúncio de ${a.nome} no site de adoção e tenho interesse.`;
+    return h('a', { class: 'interesse-btn', target: '_blank', rel: 'noopener',
+      href: `https://wa.me/${numeroWhatsapp(a.whatsapp)}?text=${seg(msg)}` }, 'Tenho interesse — WhatsApp');
   }
+  return h('button', { class: 'interesse-btn', type: 'button', onclick: () => abrirInteresse(a) }, 'Tenho interesse');
+}
 
-  // ---------- cartão do animal (etiqueta de coleira) ----------
-  function sinal(ok, sim, nao) { return h('li', { class: ok ? 'ok' : 'nao' }, ok ? sim : nao); }
-  function cartao(a) {
-    return h('article', { class: 'tag' },
-            h('header', {}, h('h3', {}, a.nome), h('p', { class: 'sub' }, `${a.especie}, ${bonito(a.raca)}`)),
-            foto(a),
-            h('div', { class: 'corpo' },
-                    h('ul', { class: 'fatos' },
-                            h('li', {}, `porte ${rot(a.porte)}`), h('li', {}, a.faixaEtaria), h('li', {}, `energia ${rot(a.energia)}`)),
-                    h('ul', { class: 'sinais' },
-                            sinal(a.vacinado, 'vacinado', 'não vacinado'),
-                            sinal(a.sociavelCriancas, 'convive bem com crianças', 'não convive com crianças'),
-                            sinal(a.sociavelAnimais, 'convive bem com outros animais', 'não convive com outros animais'),
-                            a.hipoalergenico ? sinal(true, 'hipoalergênico') : null),
-                    h('button', { class: 'interesse-btn', type: 'button', onclick: () => abrirInteresse(a) }, 'Tenho interesse')));
+function cartao(a) {
+  const comunidade = a.origem === 'comunidade';
+  return h('article', { class: 'tag', 'data-nome': a.nome },
+    h('header', {},
+      h('h3', {}, a.nome),
+      h('p', { class: 'sub' }, `${a.especie}, ${bonito(a.raca)}` + (comunidade && a.cidade ? ` · ${a.cidade}` : '')),
+      comunidade ? h('span', { class: 'selo-origem' }, 'Anúncio da comunidade') : null),
+    foto(a),
+    h('div', { class: 'corpo' },
+      h('ul', { class: 'fatos' },
+        h('li', {}, `porte ${rot(a.porte)}`), h('li', {}, a.faixaEtaria), h('li', {}, `energia ${rot(a.energia)}`)),
+      h('ul', { class: 'sinais' },
+        sinal(a.vacinado, 'vacinado', 'não vacinado'),
+        sinal(a.sociavelCriancas, 'convive bem com crianças', 'não convive com crianças'),
+        sinal(a.sociavelAnimais, 'convive bem com outros animais', 'não convive com outros animais'),
+        a.hipoalergenico ? sinal(true, 'hipoalergênico') : null,
+        a.castrado ? sinal(true, 'castrado') : null),
+      a.descricao ? h('p', { class: 'descricao' }, a.descricao) : null,
+      h('div', { class: 'botoes' },
+        botaoContato(a),
+        h('div', { class: 'links-cartao' },
+          h('button', { class: 'compartilhar', type: 'button', 'aria-label': `Compartilhar ${a.nome}`,
+            onclick: () => compartilhar(a) }, 'Compartilhar'),
+          h('button', { class: 'compartilhar', type: 'button', 'aria-label': `Guia de cuidados com ${a.especie}`,
+            onclick: () => abrirCuidados(a.especie) }, 'Guia de cuidados')))));
+}
+const grade = animais => h('div', { class: 'grade' }, animais.map(cartao));
+
+// ---------- Tenho interesse ----------
+let dialogo = null;
+function abrirInteresse(a) {
+  if (!dialogo) { dialogo = h('dialog', { class: 'interesse' }); document.body.append(dialogo); }
+  const aviso = h('p', { class: 'erro', role: 'alert' });
+  const nome = h('input', { type: 'text', name: 'nome', required: '', maxlength: '80', autocomplete: 'name' });
+  const contato = h('input', { type: 'text', name: 'contato', required: '', maxlength: '100',
+    placeholder: 'WhatsApp, telefone ou e-mail' });
+  const msg = h('textarea', { name: 'mensagem', maxlength: '500',
+    placeholder: 'Conte um pouco sobre você e sua casa (opcional)' });
+
+  const form = h('form', {},
+    h('label', {}, 'Seu nome', nome),
+    h('label', {}, 'Como podemos falar com você?', contato),
+    h('label', {}, 'Mensagem', msg),
+    aviso,
+    h('div', { class: 'acoes' },
+      h('button', { class: 'acao', type: 'submit' }, 'Enviar'),
+      h('button', { class: 'leve', type: 'button', onclick: () => dialogo.close() }, 'Cancelar')));
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    try {
+      const r = await api('/api/interesses', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ animal: a.nome, nome: nome.value, contato: contato.value, mensagem: msg.value })
+      });
+      dialogo.replaceChildren(
+        h('h2', {}, 'Pedido enviado'),
+        h('p', {}, r.mensagem + ' Entraremos em contato pelo que você informou.'),
+        h('div', { class: 'acoes' }, h('button', { class: 'acao', type: 'button', onclick: () => dialogo.close() }, 'Fechar')));
+    } catch (e) { aviso.textContent = e.message; }
+  });
+
+  dialogo.replaceChildren(
+    h('h2', {}, `Tenho interesse em ${a.nome}`),
+    h('p', { class: 'sub' }, 'Deixe seus dados e entraremos em contato.'),
+    form);
+  dialogo.showModal();
+}
+
+// ---------- campos de formulário ----------
+function campo(rotulo, nome, opcoes) {
+  return h('label', {}, rotulo,
+    h('select', { name: nome }, opcoes.map(([v, t]) => h('option', { value: v }, t))));
+}
+const SIM_NAO = [['nao', 'Não'], ['sim', 'Sim']];
+
+// ---------- Buscar um animal ----------
+function montarBuscar(alvo) {
+  const resultado = h('div', { 'aria-live': 'polite' });
+  const racaSelect = h('select', { name: 'raca' }, h('option', { value: 'qualquer' }, 'Sem preferência'));
+  const especieCampo = campo('Que animal você procura?', 'especie',
+    [['qualquer', 'Qualquer um'], ['cachorro', 'Cachorro'], ['gato', 'Gato'], ['coelho', 'Coelho']]);
+
+  async function carregarRacas() {
+    const esp = especieCampo.querySelector('select').value;
+    try {
+      const racas = await api('/api/racas' + (esp === 'qualquer' ? '' : '?especie=' + esp));
+      racaSelect.replaceChildren(h('option', { value: 'qualquer' }, 'Sem preferência'),
+        ...racas.map(r => h('option', { value: r }, bonito(r))));
+    } catch (e) { resultado.replaceChildren(erro(e)); }
   }
-  const grade = animais => h('div', { class: 'grade' }, animais.map(cartao));
+  especieCampo.querySelector('select').addEventListener('change', carregarRacas);
 
-  // ---------- Tenho interesse ----------
-  let dialogo = null;
-  function abrirInteresse(a) {
-    if (!dialogo) { dialogo = h('dialog', { class: 'interesse' }); document.body.append(dialogo); }
-    const aviso = h('p', { class: 'erro', role: 'alert' });
-    const nome = h('input', { type: 'text', name: 'nome', required: '', maxlength: '80', autocomplete: 'name' });
-    const contato = h('input', { type: 'text', name: 'contato', required: '', maxlength: '100',
-      placeholder: 'WhatsApp, telefone ou e-mail' });
-    const msg = h('textarea', { name: 'mensagem', maxlength: '500',
-      placeholder: 'Conte um pouco sobre você e sua casa (opcional)' });
+  const form = h('form', { class: 'painel' },
+    especieCampo,
+    h('label', {}, 'Tem preferência de raça?', racaSelect),
+    campo('Onde você mora?', 'moradia', [['apartamento', 'Apartamento'],
+      ['casa_pequena', 'Casa pequena (sem quintal)'], ['casa_quintal', 'Casa com quintal']]),
+    campo('Mora com crianças?', 'criancas', SIM_NAO),
+    campo('Mora com outros animais?', 'animais', SIM_NAO),
+    campo('Quanto tempo livre você tem para o animal?', 'tempo',
+      [['pouco', 'Pouco'], ['medio', 'Médio'], ['muito', 'Muito']]),
+    campo('Alguém em casa tem alergia a pelos?', 'alergia', SIM_NAO),
+    campo('Você já teve animais antes?', 'experiencia',
+      [['sim', 'Sim, já tive'], ['nao', 'Não, seria o primeiro']]),
+    h('div', { class: 'acoes' }, h('button', { class: 'acao', type: 'submit' }, 'Ver animais indicados')));
 
-    const form = h('form', {},
-            h('label', {}, 'Seu nome', nome),
-            h('label', {}, 'Como podemos falar com você?', contato),
-            h('label', {}, 'Mensagem', msg),
-            aviso,
-            h('div', { class: 'acoes' },
-                    h('button', { class: 'acao', type: 'submit' }, 'Enviar'),
-                    h('button', { class: 'leve', type: 'button', onclick: () => dialogo.close() }, 'Cancelar')));
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const corpo = {
+      especie: d.especie, raca: d.raca, moradia: d.moradia,
+      criancas: d.criancas === 'sim', animais: d.animais === 'sim', tempo: d.tempo,
+      alergico: d.alergia === 'sim', iniciante: d.experiencia === 'nao'
+    };
+    try {
+      const pedido = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) };
+      const [r, analise] = await Promise.all([api('/api/buscar', pedido), api('/api/checklist', pedido)]);
+      const texto = {
+        INDICADOS: 'Animais indicados para você:',
+        SO_COMPATIVEIS: 'Nenhum animal com essa espécie ou raça é compatível com o seu perfil. Mas estes outros combinam com você:',
+        NENHUM: 'Nenhum animal disponível é compatível com o seu perfil no momento.'
+      }[r.situacao];
+      resultado.replaceChildren(
+        h('p', { class: 'msg' }, texto),
+        r.animais.length ? grade(r.animais) : null,
+        h('h2', { class: 'sec' }, 'Análise de todos os animais'),
+        h('p', { class: 'texto' }, 'Clique em um animal para ver como ele se saiu em cada uma das 7 regras com o seu perfil.'),
+        painelAnalise(analise));
+    } catch (e) { resultado.replaceChildren(erro(e)); }
+  });
 
-    form.addEventListener('submit', async ev => {
-      ev.preventDefault();
-      try {
-        const r = await api('/api/interesses', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ animal: a.nome, nome: nome.value, contato: contato.value, mensagem: msg.value })
+  alvo.append(form, resultado);
+  carregarRacas();
+}
+
+// ---------- checklist de regras por animal ----------
+function painelAnalise(lista) {
+  const ordenada = [...lista].sort((x, y) => Number(y.recomendado) - Number(x.recomendado));
+  return h('div', { class: 'analises' }, ordenada.map(x => {
+    const falhas = x.verificacoes.filter(v => !v.ok).length;
+    const veredito = x.recomendado
+      ? 'indicado'
+      : `não indicado (${falhas} ${falhas === 1 ? 'regra falhou' : 'regras falharam'})`;
+    return h('details', { class: 'analise' + (x.recomendado ? ' indicado' : '') },
+      h('summary', {},
+        h('strong', {}, x.animal.nome),
+        h('span', { class: 'quem' }, `${x.animal.especie}, ${bonito(x.animal.raca)}`),
+        h('span', { class: 'selo ' + (x.recomendado ? 'ok' : 'nao') }, veredito)),
+      h('ul', { class: 'regras' }, x.verificacoes.map(v =>
+        h('li', { class: v.ok ? 'ok' : 'nao' }, h('strong', {}, v.regra), maiuscula(v.detalhe)))));
+  }));
+}
+
+// ---------- Como funciona ----------
+function montarComoFunciona(alvo) {
+  const regras = [
+    ['Espaço', 'O nível da moradia precisa ser maior ou igual ao nível de porte do animal.',
+      'Rex é de porte grande (nível 3) e o apartamento da Ana é nível 1. Como 1 é menor que 3, ele não cabe.'],
+    ['Tempo livre', 'O nível de tempo livre da pessoa precisa ser maior ou igual ao nível de energia do animal.',
+      'Mel tem energia média (nível 2): serve para quem tem tempo médio ou muito, mas não para quem tem pouco.'],
+    ['Crianças', 'Se há crianças em casa, o animal precisa conviver bem com elas.',
+      'Thor não convive bem com crianças, então não é indicado para a Carla.'],
+    ['Outros animais', 'Se há outros animais em casa, o animal precisa conviver bem com eles.',
+      'Rex não convive bem com outros animais, então não é indicado para o Bruno, que já tem animais.'],
+    ['Alergia', 'Quem tem alergia a pelos só pode receber um animal hipoalergênico.',
+      'Para o Diego, que é alérgico, só Thor e Luna são hipoalergênicos.'],
+    ['Experiência', 'Quem nunca teve animais não recebe um animal de energia alta.',
+      'Para o Diego, que seria o primeiro tutor, Rex, Mimi e Bob ficam de fora.'],
+    ['Vacinação', 'O animal precisa estar vacinado.',
+      'Bob ainda não foi vacinado, então não é indicado para ninguém por enquanto.']
+  ];
+  const niveis = [
+    ['1', 'apartamento', 'pequeno', 'pouco', 'baixa'],
+    ['2', 'casa pequena', 'médio', 'médio', 'média'],
+    ['3', 'casa com quintal', 'grande', 'muito', 'alta']
+  ];
+  alvo.append(
+    h('h2', {}, 'Como o sistema decide'),
+    h('p', { class: 'texto' },
+      'Cada animal é conferido contra o seu perfil por 7 regras. Se passar em todas, ele é indicado. ' +
+      'Se falhar em alguma, o site diz exatamente qual, e é isso que aparece no checklist da busca e na aba "Por que não?".'),
+    h('div', { class: 'regras-grade' }, regras.map(([titulo, texto, exemplo], i) =>
+      h('article', { class: 'regra' },
+        h('span', { class: 'num' }, String(i + 1)),
+        h('h3', {}, titulo), h('p', {}, texto), h('p', { class: 'ex' }, exemplo)))),
+    h('h2', { class: 'sec' }, 'Os níveis'),
+    h('p', { class: 'texto' }, 'As regras de espaço e de tempo livre comparam números: quanto maior o nível, mais a casa ou a pessoa oferece.'),
+    h('div', { class: 'tabela-wrap' }, h('table', { class: 'niveis' },
+      h('thead', {}, h('tr', {}, ['Nível', 'Moradia', 'Porte do animal', 'Tempo livre', 'Energia do animal'].map(c => h('th', {}, c)))),
+      h('tbody', {}, niveis.map(l => h('tr', {}, l.map(c => h('td', {}, c))))))),
+    h('div', { class: 'final' },
+      h('strong', {}, 'Resultado final: '),
+      'um animal é indicado quando passa nas 7 regras ao mesmo tempo. Basta uma falhar para ele não ser indicado.'));
+}
+
+// ---------- Animais disponíveis (busca, filtros e ordenação) ----------
+const ORDEM = {
+  faixaEtaria: { filhote: 1, adulto: 2, idoso: 3 },
+  porte: { pequeno: 1, medio: 2, grande: 3 },
+  energia: { baixa: 1, media: 2, alta: 3 }
+};
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const seletor = (nome, opcoes) => h('select', { name: nome }, opcoes.map(([v, t]) => h('option', { value: v }, t)));
+const comRotulo = (texto, el) => h('label', {}, texto, el);
+
+async function montarAbrigo(alvo) {
+  try {
+    const todos = await api('/api/animais');
+    const busca = h('input', { type: 'search', name: 'q', placeholder: 'Nome, raça ou espécie' });
+    const especie = seletor('especie', [['todas', 'Todas'], ['cachorro', 'Cachorro'], ['gato', 'Gato'], ['coelho', 'Coelho']]);
+    const porte = seletor('porte', [['todos', 'Todos'], ['pequeno', 'Pequeno'], ['medio', 'Médio'], ['grande', 'Grande']]);
+    const idade = seletor('idade', [['todas', 'Todas'], ['filhote', 'Filhote'], ['adulto', 'Adulto'], ['idoso', 'Idoso']]);
+    const ordem = seletor('ordem', [
+      ['nome:asc', 'Nome (A a Z)'],
+      ['faixaEtaria:asc', 'Idade: filhotes primeiro'], ['faixaEtaria:desc', 'Idade: idosos primeiro'],
+      ['porte:asc', 'Porte: menor para maior'], ['porte:desc', 'Porte: maior para menor'],
+      ['energia:asc', 'Energia: menor para maior'], ['energia:desc', 'Energia: maior para menor']]);
+    const vacinados = h('input', { type: 'checkbox', name: 'vacinados' });
+
+    const contagem = h('p', { class: 'texto', role: 'status' });
+    const lista = h('div');
+
+    function atualizar() {
+      const q = semAcento(busca.value.trim());
+      const [campo, sentido] = ordem.value.split(':');
+      const resultado = todos
+        .filter(a => !q || semAcento(`${a.nome} ${a.raca.replaceAll('_', ' ')} ${a.especie}`).includes(q))
+        .filter(a => especie.value === 'todas' || a.especie === especie.value)
+        .filter(a => porte.value === 'todos' || a.porte === porte.value)
+        .filter(a => idade.value === 'todas' || a.faixaEtaria === idade.value)
+        .filter(a => !vacinados.checked || a.vacinado)
+        .sort((x, y) => {
+          const dif = campo === 'nome' ? 0 : ORDEM[campo][x[campo]] - ORDEM[campo][y[campo]];
+          return (sentido === 'desc' ? -dif : dif) || x.nome.localeCompare(y.nome, 'pt');
         });
-        dialogo.replaceChildren(
-                h('h2', {}, 'Pedido enviado'),
-                h('p', {}, r.mensagem + ' Entraremos em contato pelo que você informou.'),
-                h('div', { class: 'acoes' }, h('button', { class: 'acao', type: 'button', onclick: () => dialogo.close() }, 'Fechar')));
-      } catch (e) { aviso.textContent = e.message; }
-    });
+      contagem.textContent = `Mostrando ${resultado.length} de ${todos.length} animais`;
+      lista.replaceChildren(resultado.length
+        ? grade(resultado)
+        : h('p', { class: 'vazio' }, 'Nenhum animal encontrado com esses filtros.'));
+    }
 
-    dialogo.replaceChildren(
-            h('h2', {}, `Tenho interesse em ${a.nome}`),
-            h('p', { class: 'sub' }, 'Deixe seus dados e entraremos em contato.'),
-            form);
-    dialogo.showModal();
+    const form = h('form', { class: 'painel filtros' },
+      comRotulo('Buscar', busca), comRotulo('Espécie', especie), comRotulo('Porte', porte),
+      comRotulo('Idade', idade), comRotulo('Ordenar por', ordem),
+      h('div', { class: 'acoes' },
+        h('label', { class: 'check' }, vacinados, 'Somente vacinados'),
+        h('button', { class: 'leve', type: 'reset' }, 'Limpar filtros')));
+    form.addEventListener('input', atualizar);
+    form.addEventListener('reset', () => setTimeout(atualizar));
+    form.addEventListener('submit', ev => ev.preventDefault());
+
+    alvo.append(h('h2', {}, 'Animais disponíveis'), form, contagem, lista);
+    atualizar();
+    if (LINK_DIRETO) destacarLinkDireto(alvo, todos, busca, atualizar);
+  } catch (e) { alvo.append(erro(e)); }
+}
+
+// Abre a página já mostrando o animal do link /animal/<nome> (o servidor devolve este mesmo index.html).
+function destacarLinkDireto(alvo, todos, busca, atualizar) {
+  const alvoNome = LINK_DIRETO.toLowerCase();
+  const achado = todos.find(a => a.nome.toLowerCase() === alvoNome);
+  if (!achado) {
+    alvo.prepend(h('p', { class: 'aviso-link', role: 'alert' },
+      `${LINK_DIRETO} não está mais disponível para adoção. Veja os outros animais abaixo.`));
+    return;
   }
-
-  // ---------- campos de formulário ----------
-  function campo(rotulo, nome, opcoes) {
-    return h('label', {}, rotulo,
-            h('select', { name: nome }, opcoes.map(([v, t]) => h('option', { value: v }, t))));
+  busca.value = achado.nome;
+  atualizar();
+  const cartaoAchado = [...alvo.querySelectorAll('.tag')].find(c => c.dataset.nome === achado.nome);
+  if (cartaoAchado) {
+    cartaoAchado.classList.add('destaque');
+    cartaoAchado.scrollIntoView({ block: 'center' });
   }
-  const SIM_NAO = [['nao', 'Não'], ['sim', 'Sim']];
+}
 
-  // ---------- Buscar um animal ----------
-  function montarBuscar(alvo) {
+// ---------- Comparar animais ----------
+async function montarComparar(alvo) {
+  try {
+    const animais = await api('/api/animais');
+    const opcoes = animais.map(a => h('option', { value: a.nome }, a.nome));
+    const selA = h('select', { name: 'a' }, opcoes.map(o => o.cloneNode(true)));
+    const selB = h('select', { name: 'b' }, opcoes.map(o => o.cloneNode(true)));
+    const tem = n => animais.some(a => a.nome === n);
+    selA.value = tem('luna') ? 'luna' : animais[0].nome;
+    selB.value = tem('simba') ? 'simba' : animais[Math.min(1, animais.length - 1)].nome;
+
     const resultado = h('div', { 'aria-live': 'polite' });
-    const racaSelect = h('select', { name: 'raca' }, h('option', { value: 'qualquer' }, 'Sem preferência'));
-    const especieCampo = campo('Que animal você procura?', 'especie',
-            [['qualquer', 'Qualquer um'], ['cachorro', 'Cachorro'], ['gato', 'Gato'], ['coelho', 'Coelho']]);
+    const simNao = ok => (ok ? '✓ sim' : '✗ não');
+    const linhas = [
+      ['Espécie', a => a.especie],
+      ['Raça', a => bonito(a.raca)],
+      ['Porte', a => rot(a.porte)],
+      ['Faixa etária', a => a.faixaEtaria],
+      ['Energia', a => rot(a.energia)],
+      ['Vacinado', a => simNao(a.vacinado)],
+      ['Convive com crianças', a => simNao(a.sociavelCriancas)],
+      ['Convive com outros animais', a => simNao(a.sociavelAnimais)],
+      ['Hipoalergênico', a => simNao(a.hipoalergenico)]
+    ];
 
-    async function carregarRacas() {
-      const esp = especieCampo.querySelector('select').value;
+    async function comparar() {
+      const a = animais.find(x => x.nome === selA.value);
+      const b = animais.find(x => x.nome === selB.value);
       try {
-        const racas = await api('/api/racas' + (esp === 'qualquer' ? '' : '?especie=' + esp));
-        racaSelect.replaceChildren(h('option', { value: 'qualquer' }, 'Sem preferência'),
-                ...racas.map(r => h('option', { value: r }, bonito(r))));
+        const [paraA, paraB] = await Promise.all([
+          api(`/api/animais/${seg(a.nome)}/recomendado-para`), api(`/api/animais/${seg(b.nome)}/recomendado-para`)]);
+        const textoPara = l => (l.length ? l.join(', ') : 'ninguém');
+        const corpo = linhas.map(([nome, f]) => [nome, f(a), f(b)]);
+        corpo.push(['Recomendado para', textoPara(paraA), textoPara(paraB)]);
+        resultado.replaceChildren(
+          h('div', { class: 'tabela-wrap' }, h('table', { class: 'comparar' },
+            h('thead', {}, h('tr', {}, h('th', {}),
+              [a, b].map(x => h('th', {}, foto(x), h('h3', {}, x.nome),
+                botaoContato(x)))),
+            ),
+            h('tbody', {}, corpo.map(([nome, va, vb]) =>
+              h('tr', { class: va !== vb ? 'dif' : '' }, h('th', { scope: 'row' }, nome), h('td', {}, va), h('td', {}, vb)))))),
+          h('p', { class: 'texto' }, 'As linhas em destaque são as que diferem entre os dois animais.'));
       } catch (e) { resultado.replaceChildren(erro(e)); }
     }
-    especieCampo.querySelector('select').addEventListener('change', carregarRacas);
 
+    const form = h('form', { class: 'painel filtros' },
+      comRotulo('Primeiro animal', selA), comRotulo('Segundo animal', selB));
+    form.addEventListener('input', comparar);
+    form.addEventListener('submit', ev => ev.preventDefault());
+
+    alvo.append(h('h2', {}, 'Comparar animais'), form, resultado);
+    comparar();
+  } catch (e) { alvo.append(erro(e)); }
+}
+
+// ---------- Perfis cadastrados ----------
+async function montarPerfis(alvo) {
+  try {
+    const pessoas = await api('/api/pessoas');
+    alvo.append(h('h2', {}, 'Perfis cadastrados'));
+    for (const p of pessoas) {
+      const [rec, duplas] = await Promise.all([
+        api(`/api/pessoas/${seg(p.nome)}/recomendados`), api(`/api/pessoas/${seg(p.nome)}/duplas`)]);
+      alvo.append(h('article', { class: 'perfil' },
+        h('h3', {}, p.nome),
+        h('p', {}, `Mora em ${bonito(p.moradia)}, ${p.criancas ? 'com' : 'sem'} crianças, ` +
+          `${p.animais ? 'com' : 'sem'} outros animais, tempo livre ${p.tempo}.` +
+          (p.alergico ? ' Tem alergia a pelos.' : '') + (p.iniciante ? ' Nunca teve animais.' : '')),
+        h('p', {}, h('span', { class: 'rotulo' }, 'Recomendados: '), lista(rec.map(a => a.nome))),
+        h('p', {}, h('span', { class: 'rotulo' }, 'Podem ser adotados juntos: '),
+          duplas.length ? duplas.map(d => `${d.primeiro} e ${d.segundo}`).join('; ') : 'nenhuma dupla')));
+    }
+  } catch (e) { alvo.append(erro(e)); }
+}
+
+// ---------- Prioridade e saúde ----------
+async function montarDestaques(alvo) {
+  try {
+    const [prio, saude] = await Promise.all([api('/api/animais/prioritarios'), api('/api/animais/saude')]);
+    alvo.append(h('div', { class: 'duas' },
+      h('div', {}, h('h2', {}, 'Prioridade de adoção (idosos)'), grade(prio)),
+      h('div', {}, h('h2', {}, 'Precisam de atenção de saúde'),
+        saude.length ? grade(saude) : h('p', { class: 'vazio' }, 'Nenhum animal precisa de atenção no momento.'))));
+  } catch (e) { alvo.append(erro(e)); }
+}
+
+// ---------- Por que não? ----------
+async function montarExplicar(alvo) {
+  try {
+    const [pessoas, animais] = await Promise.all([api('/api/pessoas'), api('/api/animais')]);
+    const resposta = h('div', { 'aria-live': 'polite' });
     const form = h('form', { class: 'painel' },
-            especieCampo,
-            h('label', {}, 'Tem preferência de raça?', racaSelect),
-            campo('Onde você mora?', 'moradia', [['apartamento', 'Apartamento'],
-              ['casa_pequena', 'Casa pequena (sem quintal)'], ['casa_quintal', 'Casa com quintal']]),
-            campo('Mora com crianças?', 'criancas', SIM_NAO),
-            campo('Mora com outros animais?', 'animais', SIM_NAO),
-            campo('Quanto tempo livre você tem para o animal?', 'tempo',
-                    [['pouco', 'Pouco'], ['medio', 'Médio'], ['muito', 'Muito']]),
-            campo('Alguém em casa tem alergia a pelos?', 'alergia', SIM_NAO),
-            campo('Você já teve animais antes?', 'experiencia',
-                    [['sim', 'Sim, já tive'], ['nao', 'Não, seria o primeiro']]),
-            h('div', { class: 'acoes' }, h('button', { class: 'acao', type: 'submit' }, 'Ver animais indicados')));
-
+      campo('Para qual pessoa?', 'pessoa', pessoas.map(p => [p.nome, p.nome])),
+      campo('Sobre qual animal?', 'animal', animais.map(a => [a.nome, a.nome])),
+      h('div', { class: 'acoes' }, h('button', { class: 'acao', type: 'submit' }, 'Explicar')));
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
       const d = Object.fromEntries(new FormData(form));
-      const corpo = {
-        especie: d.especie, raca: d.raca, moradia: d.moradia,
-        criancas: d.criancas === 'sim', animais: d.animais === 'sim', tempo: d.tempo,
-        alergico: d.alergia === 'sim', iniciante: d.experiencia === 'nao'
-      };
       try {
-        const pedido = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) };
-        const [r, analise] = await Promise.all([api('/api/buscar', pedido), api('/api/checklist', pedido)]);
-        const texto = {
-          INDICADOS: 'Animais indicados para você:',
-          SO_COMPATIVEIS: 'Nenhum animal com essa espécie ou raça é compatível com o seu perfil. Mas estes outros combinam com você:',
-          NENHUM: 'Nenhum animal do abrigo é compatível com o seu perfil no momento.'
-        }[r.situacao];
-        resultado.replaceChildren(
-                h('p', { class: 'msg' }, texto),
-                r.animais.length ? grade(r.animais) : null,
-                h('h2', { class: 'sec' }, 'Análise de todos os animais'),
-                h('p', { class: 'texto' }, 'Clique em um animal para ver como ele se saiu em cada uma das 7 regras com o seu perfil.'),
-                painelAnalise(analise));
-      } catch (e) { resultado.replaceChildren(erro(e)); }
+        const x = await api(`/api/explicar?animal=${seg(d.animal)}&pessoa=${seg(d.pessoa)}`);
+        resposta.replaceChildren(h('div', { class: 'resposta' + (x.recomendado ? '' : ' recusa') },
+          h('strong', {}, x.mensagem),
+          x.motivos.length ? h('ul', {}, x.motivos.map(m => h('li', {}, m))) : null));
+      } catch (e) { resposta.replaceChildren(erro(e)); }
     });
+    alvo.append(form, resposta);
+  } catch (e) { alvo.append(erro(e)); }
+}
 
-    alvo.append(form, resultado);
-    carregarRacas();
-  }
+// ---------- Exemplos ----------
+async function montarExemplos(alvo) {
+  try {
+    const exemplos = await api('/api/exemplos');
+    alvo.append(h('h2', {}, 'Consultas de exemplo'),
+      ...exemplos.map((x, i) => h('article', { class: 'exemplo' },
+        h('h3', {}, `${i + 1}. ${x.pergunta}`),
+        x.resultado.map(l => h('p', {}, l.trim())))));
+  } catch (e) { alvo.append(erro(e)); }
+}
 
-  // ---------- checklist de regras por animal ----------
-  const maiuscula = s => s.charAt(0).toUpperCase() + s.slice(1);
+// ---------- abas ----------
+async function montarAnuncios(alvo) {
+  const gradeAnuncios = alvo.querySelector('#grade-anuncios');
+  try {
+    const itens = (await api('/api/animais')).filter(a => a.origem === 'comunidade');
+    gradeAnuncios.replaceChildren();
+    if (!itens.length) {
+      gradeAnuncios.append(h('p', { class: 'vazio' }, 'Ainda não há anúncios da comunidade. Seja a primeira pessoa a publicar!'));
+      return;
+    }
+    gradeAnuncios.append(...itens.map(cartao));
+  } catch (e) { gradeAnuncios.replaceChildren(erro(e)); }
+}
+const montadores = {
+  buscar: montarBuscar, comofunciona: montarComoFunciona, abrigo: montarAbrigo, comparar: montarComparar, cuidados: montarCuidados, perfis: montarPerfis,
+  destaques: montarDestaques, 'anuncios-publicos': montarAnuncios, explicar: montarExplicar, exemplos: montarExemplos
+};
+const montadas = new Set();
 
-  function painelAnalise(lista) {
-    const ordenada = [...lista].sort((x, y) => Number(y.recomendado) - Number(x.recomendado));
-    return h('div', { class: 'analises' }, ordenada.map(x => {
-      const falhas = x.verificacoes.filter(v => !v.ok).length;
-      const veredito = x.recomendado
-              ? 'indicado'
-              : `não indicado (${falhas} ${falhas === 1 ? 'regra falhou' : 'regras falharam'})`;
-      return h('details', { class: 'analise' + (x.recomendado ? ' indicado' : '') },
-              h('summary', {},
-                      h('strong', {}, x.animal.nome),
-                      h('span', { class: 'quem' }, `${x.animal.especie}, ${bonito(x.animal.raca)}`),
-                      h('span', { class: 'selo ' + (x.recomendado ? 'ok' : 'nao') }, veredito)),
-              h('ul', { class: 'regras' }, x.verificacoes.map(v =>
-                      h('li', { class: v.ok ? 'ok' : 'nao' }, h('strong', {}, v.regra), maiuscula(v.detalhe)))));
-    }));
-  }
+function abrir(id, foco) {
+  document.querySelectorAll('nav [role=tab]').forEach(b => {
+    const ativa = b.dataset.alvo === id;
+    b.setAttribute('aria-selected', String(ativa));
+    b.tabIndex = ativa ? 0 : -1;
+    if (ativa && foco) b.focus();
+  });
+  document.querySelectorAll('main > section').forEach(s => { s.hidden = s.id !== id; });
+  if (!montadas.has(id)) { montadas.add(id); montadores[id](document.getElementById(id)); }
+}
+const abas = [...document.querySelectorAll('nav [role=tab]')];
+abas.forEach(b => b.addEventListener('click', () => abrir(b.dataset.alvo)));
+// Setas, Home e End percorrem as abas, como em qualquer menu de abas acessível.
+document.querySelector('nav').addEventListener('keydown', ev => {
+  const i = abas.indexOf(document.activeElement);
+  if (i < 0) return;
+  const destino = { ArrowRight: (i + 1) % abas.length, ArrowLeft: (i - 1 + abas.length) % abas.length,
+    Home: 0, End: abas.length - 1 }[ev.key];
+  if (destino === undefined) return;
+  ev.preventDefault();
+  abrir(abas[destino].dataset.alvo, true);
+});
 
-  // ---------- Como funciona ----------
-  function montarComoFunciona(alvo) {
-    const regras = [
-      ['Espaço', 'O nível da moradia precisa ser maior ou igual ao nível de porte do animal.',
-        'Rex é de porte grande (nível 3) e o apartamento da Ana é nível 1. Como 1 é menor que 3, ele não cabe.'],
-      ['Tempo livre', 'O nível de tempo livre da pessoa precisa ser maior ou igual ao nível de energia do animal.',
-        'Mel tem energia média (nível 2): serve para quem tem tempo médio ou muito, mas não para quem tem pouco.'],
-      ['Crianças', 'Se há crianças em casa, o animal precisa conviver bem com elas.',
-        'Thor não convive bem com crianças, então não é indicado para a Carla.'],
-      ['Outros animais', 'Se há outros animais em casa, o animal precisa conviver bem com eles.',
-        'Rex não convive bem com outros animais, então não é indicado para o Bruno, que já tem animais.'],
-      ['Alergia', 'Quem tem alergia a pelos só pode receber um animal hipoalergênico.',
-        'Para o Diego, que é alérgico, só Thor e Luna são hipoalergênicos.'],
-      ['Experiência', 'Quem nunca teve animais não recebe um animal de energia alta.',
-        'Para o Diego, que seria o primeiro tutor, Rex, Mimi e Bob ficam de fora.'],
-      ['Vacinação', 'O animal precisa estar vacinado.',
-        'Bob ainda não foi vacinado, então não é indicado para ninguém por enquanto.']
-    ];
-    const niveis = [
-      ['1', 'apartamento', 'pequeno', 'pouco', 'baixa'],
-      ['2', 'casa pequena', 'médio', 'médio', 'média'],
-      ['3', 'casa com quintal', 'grande', 'muito', 'alta']
-    ];
-    alvo.append(
-            h('h2', {}, 'Como o sistema decide'),
-            h('p', { class: 'texto' },
-                    'Cada animal é conferido contra o seu perfil por 7 regras. Se passar em todas, ele é indicado. ' +
-                    'Se falhar em alguma, o site diz exatamente qual, e é isso que aparece no checklist da busca e na aba "Por que não?".'),
-            h('div', { class: 'regras-grade' }, regras.map(([titulo, texto, exemplo], i) =>
-                    h('article', { class: 'regra' },
-                            h('span', { class: 'num' }, String(i + 1)),
-                            h('h3', {}, titulo), h('p', {}, texto), h('p', { class: 'ex' }, exemplo)))),
-            h('h2', { class: 'sec' }, 'Os níveis'),
-            h('p', { class: 'texto' }, 'As regras de espaço e de tempo livre comparam números: quanto maior o nível, mais a casa ou a pessoa oferece.'),
-            h('div', { class: 'tabela-wrap' }, h('table', { class: 'niveis' },
-                    h('thead', {}, h('tr', {}, ['Nível', 'Moradia', 'Porte do animal', 'Tempo livre', 'Energia do animal'].map(c => h('th', {}, c)))),
-                    h('tbody', {}, niveis.map(l => h('tr', {}, l.map(c => h('td', {}, c))))))),
-            h('div', { class: 'final' },
-                    h('strong', {}, 'Resultado final: '),
-                    'um animal é indicado quando passa nas 7 regras ao mesmo tempo. Basta uma falhar para ele não ser indicado.'));
-  }
-
-  // ---------- Animais do abrigo (busca, filtros e ordenação) ----------
-  const ORDEM = {
-    faixaEtaria: { filhote: 1, adulto: 2, idoso: 3 },
-    porte: { pequeno: 1, medio: 2, grande: 3 },
-    energia: { baixa: 1, media: 2, alta: 3 }
-  };
-  const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const seletor = (nome, opcoes) => h('select', { name: nome }, opcoes.map(([v, t]) => h('option', { value: v }, t)));
-  const comRotulo = (texto, el) => h('label', {}, texto, el);
-
-  async function montarAbrigo(alvo) {
-    try {
-      const todos = await api('/api/animais');
-      const busca = h('input', { type: 'search', name: 'q', placeholder: 'Nome, raça ou espécie' });
-      const especie = seletor('especie', [['todas', 'Todas'], ['cachorro', 'Cachorro'], ['gato', 'Gato'], ['coelho', 'Coelho']]);
-      const porte = seletor('porte', [['todos', 'Todos'], ['pequeno', 'Pequeno'], ['medio', 'Médio'], ['grande', 'Grande']]);
-      const idade = seletor('idade', [['todas', 'Todas'], ['filhote', 'Filhote'], ['adulto', 'Adulto'], ['idoso', 'Idoso']]);
-      const ordem = seletor('ordem', [
-        ['nome:asc', 'Nome (A a Z)'],
-        ['faixaEtaria:asc', 'Idade: filhotes primeiro'], ['faixaEtaria:desc', 'Idade: idosos primeiro'],
-        ['porte:asc', 'Porte: menor para maior'], ['porte:desc', 'Porte: maior para menor'],
-        ['energia:asc', 'Energia: menor para maior'], ['energia:desc', 'Energia: maior para menor']]);
-      const vacinados = h('input', { type: 'checkbox', name: 'vacinados' });
-
-      const contagem = h('p', { class: 'texto', role: 'status' });
-      const lista = h('div');
-
-      function atualizar() {
-        const q = semAcento(busca.value.trim());
-        const [campo, sentido] = ordem.value.split(':');
-        const resultado = todos
-                .filter(a => !q || semAcento(`${a.nome} ${a.raca.replaceAll('_', ' ')} ${a.especie}`).includes(q))
-                .filter(a => especie.value === 'todas' || a.especie === especie.value)
-                .filter(a => porte.value === 'todos' || a.porte === porte.value)
-                .filter(a => idade.value === 'todas' || a.faixaEtaria === idade.value)
-                .filter(a => !vacinados.checked || a.vacinado)
-                .sort((x, y) => {
-                  const dif = campo === 'nome' ? 0 : ORDEM[campo][x[campo]] - ORDEM[campo][y[campo]];
-                  return (sentido === 'desc' ? -dif : dif) || x.nome.localeCompare(y.nome, 'pt');
-                });
-        contagem.textContent = `Mostrando ${resultado.length} de ${todos.length} animais`;
-        lista.replaceChildren(resultado.length
-                ? grade(resultado)
-                : h('p', { class: 'vazio' }, 'Nenhum animal encontrado com esses filtros.'));
-      }
-
-      const form = h('form', { class: 'painel filtros' },
-              comRotulo('Buscar', busca), comRotulo('Espécie', especie), comRotulo('Porte', porte),
-              comRotulo('Idade', idade), comRotulo('Ordenar por', ordem),
-              h('div', { class: 'acoes' },
-                      h('label', { class: 'check' }, vacinados, 'Somente vacinados'),
-                      h('button', { class: 'leve', type: 'reset' }, 'Limpar filtros')));
-      form.addEventListener('input', atualizar);
-      form.addEventListener('reset', () => setTimeout(atualizar));
-      form.addEventListener('submit', ev => ev.preventDefault());
-
-      alvo.append(h('h2', {}, 'Animais do abrigo'), form, contagem, lista);
-      atualizar();
-    } catch (e) { alvo.append(erro(e)); }
-  }
-
-  // ---------- Comparar animais ----------
-  async function montarComparar(alvo) {
-    try {
-      const animais = await api('/api/animais');
-      const opcoes = animais.map(a => h('option', { value: a.nome }, a.nome));
-      const selA = h('select', { name: 'a' }, opcoes.map(o => o.cloneNode(true)));
-      const selB = h('select', { name: 'b' }, opcoes.map(o => o.cloneNode(true)));
-      const tem = n => animais.some(a => a.nome === n);
-      selA.value = tem('luna') ? 'luna' : animais[0].nome;
-      selB.value = tem('simba') ? 'simba' : animais[Math.min(1, animais.length - 1)].nome;
-
-      const resultado = h('div', { 'aria-live': 'polite' });
-      const simNao = ok => (ok ? '✓ sim' : '✗ não');
-      const linhas = [
-        ['Espécie', a => a.especie],
-        ['Raça', a => bonito(a.raca)],
-        ['Porte', a => rot(a.porte)],
-        ['Faixa etária', a => a.faixaEtaria],
-        ['Energia', a => rot(a.energia)],
-        ['Vacinado', a => simNao(a.vacinado)],
-        ['Convive com crianças', a => simNao(a.sociavelCriancas)],
-        ['Convive com outros animais', a => simNao(a.sociavelAnimais)],
-        ['Hipoalergênico', a => simNao(a.hipoalergenico)]
-      ];
-
-      async function comparar() {
-        const a = animais.find(x => x.nome === selA.value);
-        const b = animais.find(x => x.nome === selB.value);
-        try {
-          const [paraA, paraB] = await Promise.all([
-            api(`/api/animais/${a.nome}/recomendado-para`), api(`/api/animais/${b.nome}/recomendado-para`)]);
-          const textoPara = l => (l.length ? l.join(', ') : 'ninguém');
-          const corpo = linhas.map(([nome, f]) => [nome, f(a), f(b)]);
-          corpo.push(['Recomendado para', textoPara(paraA), textoPara(paraB)]);
-          resultado.replaceChildren(
-                  h('div', { class: 'tabela-wrap' }, h('table', { class: 'comparar' },
-                          h('thead', {}, h('tr', {}, h('th', {}),
-                                  [a, b].map(x => h('th', {}, foto(x), h('h3', {}, x.nome),
-                                          h('button', { class: 'interesse-btn', type: 'button', onclick: () => abrirInteresse(x) }, 'Tenho interesse')))),
-                          ),
-                          h('tbody', {}, corpo.map(([nome, va, vb]) =>
-                                  h('tr', { class: va !== vb ? 'dif' : '' }, h('th', { scope: 'row' }, nome), h('td', {}, va), h('td', {}, vb)))))),
-                  h('p', { class: 'texto' }, 'As linhas em destaque são as que diferem entre os dois animais.'));
-        } catch (e) { resultado.replaceChildren(erro(e)); }
-      }
-
-      const form = h('form', { class: 'painel filtros' },
-              comRotulo('Primeiro animal', selA), comRotulo('Segundo animal', selB));
-      form.addEventListener('input', comparar);
-      form.addEventListener('submit', ev => ev.preventDefault());
-
-      alvo.append(h('h2', {}, 'Comparar animais'), form, resultado);
-      comparar();
-    } catch (e) { alvo.append(erro(e)); }
-  }
-
-  // ---------- Perfis cadastrados ----------
-  async function montarPerfis(alvo) {
-    try {
-      const pessoas = await api('/api/pessoas');
-      alvo.append(h('h2', {}, 'Perfis cadastrados'));
-      for (const p of pessoas) {
-        const [rec, duplas] = await Promise.all([
-          api(`/api/pessoas/${p.nome}/recomendados`), api(`/api/pessoas/${p.nome}/duplas`)]);
-        alvo.append(h('article', { class: 'perfil' },
-                h('h3', {}, p.nome),
-                h('p', {}, `Mora em ${bonito(p.moradia)}, ${p.criancas ? 'com' : 'sem'} crianças, ` +
-                        `${p.animais ? 'com' : 'sem'} outros animais, tempo livre ${p.tempo}.` +
-                        (p.alergico ? ' Tem alergia a pelos.' : '') + (p.iniciante ? ' Nunca teve animais.' : '')),
-                h('p', {}, h('span', { class: 'rotulo' }, 'Recomendados: '), lista(rec.map(a => a.nome))),
-                h('p', {}, h('span', { class: 'rotulo' }, 'Podem ser adotados juntos: '),
-                        duplas.length ? duplas.map(d => `${d.primeiro} e ${d.segundo}`).join('; ') : 'nenhuma dupla')));
-      }
-    } catch (e) { alvo.append(erro(e)); }
-  }
-
-  // ---------- Prioridade e saúde ----------
-  async function montarDestaques(alvo) {
-    try {
-      const [prio, saude] = await Promise.all([api('/api/animais/prioritarios'), api('/api/animais/saude')]);
-      alvo.append(h('div', { class: 'duas' },
-              h('div', {}, h('h2', {}, 'Prioridade de adoção (idosos)'), grade(prio)),
-              h('div', {}, h('h2', {}, 'Precisam de atenção de saúde'),
-                      saude.length ? grade(saude) : h('p', { class: 'vazio' }, 'Nenhum animal precisa de atenção no momento.'))));
-    } catch (e) { alvo.append(erro(e)); }
-  }
-
-  // ---------- Por que não? ----------
-  async function montarExplicar(alvo) {
-    try {
-      const [pessoas, animais] = await Promise.all([api('/api/pessoas'), api('/api/animais')]);
-      const resposta = h('div', { 'aria-live': 'polite' });
-      const form = h('form', { class: 'painel' },
-              campo('Para qual pessoa?', 'pessoa', pessoas.map(p => [p.nome, p.nome])),
-              campo('Sobre qual animal?', 'animal', animais.map(a => [a.nome, a.nome])),
-              h('div', { class: 'acoes' }, h('button', { class: 'acao', type: 'submit' }, 'Explicar')));
-      form.addEventListener('submit', async ev => {
-        ev.preventDefault();
-        const d = Object.fromEntries(new FormData(form));
-        try {
-          const x = await api(`/api/explicar?animal=${d.animal}&pessoa=${d.pessoa}`);
-          resposta.replaceChildren(h('div', { class: 'resposta' + (x.recomendado ? '' : ' recusa') },
-                  h('strong', {}, x.mensagem),
-                  x.motivos.length ? h('ul', {}, x.motivos.map(m => h('li', {}, m))) : null));
-        } catch (e) { resposta.replaceChildren(erro(e)); }
-      });
-      alvo.append(form, resposta);
-    } catch (e) { alvo.append(erro(e)); }
-  }
-
-  // ---------- Exemplos ----------
-  async function montarExemplos(alvo) {
-    try {
-      const exemplos = await api('/api/exemplos');
-      alvo.append(h('h2', {}, 'Consultas de exemplo'),
-              ...exemplos.map((x, i) => h('article', { class: 'exemplo' },
-                      h('h3', {}, `${i + 1}. ${x.pergunta}`),
-                      x.resultado.map(l => h('p', {}, l.trim())))));
-    } catch (e) { alvo.append(erro(e)); }
-  }
-
-  // ---------- abas ----------
-  // O servidor guarda DDD + número; anúncios antigos podem já ter o 55 do país.
-  const numeroWhatsapp = n => (n.length >= 12 && n.startsWith('55') ? n : '55' + n);
-
-  async function montarAnuncios(alvo) {
-    const gradeAnuncios = alvo.querySelector('#grade-anuncios');
-    try {
-      const itens = await api('/api/anuncios');
-      gradeAnuncios.replaceChildren();
-      if (!itens.length) {
-        gradeAnuncios.append(h('p', { class: 'vazio' }, 'Ainda não há anúncios da comunidade. Seja a primeira pessoa a publicar!'));
-        return;
-      }
-      for (const a of itens) {
-        const card = h('article', { class: 'tag' });
-        const img = h('img', { src: a.fotoUrl, alt: 'Foto de ' + a.nome, loading: 'lazy' });
-        img.style.cssText = 'width:100%;aspect-ratio:1/1;object-fit:cover';
-        const header = h('header', {}, h('h3', {}, a.nome), h('p', { class: 'sub' }, a.especie + ' · ' + a.raca + ' · ' + a.cidade));
-        const corpo = h('div', { class: 'corpo' }, h('p', {}, a.descricao));
-        const link = h('a', { class: 'botao-anunciar', href: 'https://wa.me/' + numeroWhatsapp(a.whatsapp), target: '_blank', rel: 'noopener' }, 'Tenho interesse — WhatsApp');
-        corpo.append(link); card.append(img, header, corpo); gradeAnuncios.append(card);
-      }
-    } catch (e) { gradeAnuncios.replaceChildren(erro(e)); }
-  }
-  const montadores = {
-    buscar: montarBuscar, comofunciona: montarComoFunciona, abrigo: montarAbrigo, comparar: montarComparar, perfis: montarPerfis,
-    destaques: montarDestaques, 'anuncios-publicos': montarAnuncios, explicar: montarExplicar, exemplos: montarExemplos
-  };
-  const montadas = new Set();
-
-  function abrir(id) {
-    document.querySelectorAll('nav [role=tab]').forEach(b =>
-            b.setAttribute('aria-selected', String(b.dataset.alvo === id)));
-    document.querySelectorAll('main > section').forEach(s => { s.hidden = s.id !== id; });
-    if (!montadas.has(id)) { montadas.add(id); montadores[id](document.getElementById(id)); }
-  }
-  document.querySelectorAll('nav [role=tab]').forEach(b => b.addEventListener('click', () => abrir(b.dataset.alvo)));
-  abrir('buscar');
+// Link direto: /animal/<nome> abre a aba de animais disponíveis já com o animal em destaque.
+const LINK_DIRETO = (() => {
+  const m = location.pathname.match(/^\/animal\/(.+)$/);
+  if (!m) return '';
+  try { return decodeURIComponent(m[1]); } catch (_) { return m[1]; }
+})();
+abrir(LINK_DIRETO ? 'abrigo' : 'buscar');
 </script>
 </body>
 </html>

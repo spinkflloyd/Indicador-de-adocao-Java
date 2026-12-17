@@ -4,8 +4,12 @@ import adocao.persistence.dto.AnuncioResumoDto;
 import adocao.persistence.entity.AnuncioEntity;
 import adocao.persistence.repository.AnuncioRepository;
 import adocao.service.LimiteDeEnvios;
+import adocao.service.Notificador;
+import adocao.service.SituacaoAdocao;
 import adocao.service.Telefone;
 import adocao.service.TipoImagem;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.CacheControl;
@@ -30,6 +34,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+@Tag(name = "Anúncios da comunidade", description = "Qualquer pessoa pode anunciar um animal para adoção.")
 @RestController
 @RequestMapping("/api/anuncios")
 public class AnuncioPublicoController {
@@ -40,19 +45,26 @@ public class AnuncioPublicoController {
 
     private final AnuncioRepository repository;
     private final LimiteDeEnvios limite;
+    private final Notificador notificador;
     private final boolean moderacao;
 
-    public AnuncioPublicoController(AnuncioRepository repository, LimiteDeEnvios limite,
+    public AnuncioPublicoController(AnuncioRepository repository, LimiteDeEnvios limite, Notificador notificador,
                                     @Value("${adocao.moderacao:false}") boolean moderacao) {
         this.repository = repository;
         this.limite = limite;
+        this.notificador = notificador;
         this.moderacao = moderacao;
     }
 
-    /** Só anúncios aprovados, e sem carregar as fotos (cada uma é buscada em /{id}/foto). */
+    /** Só anúncios aprovados e ainda disponíveis, do mais novo para o mais antigo, sem as fotos (cada uma em /{id}/foto). */
+    @Operation(summary = "Lista os anúncios aprovados e disponíveis")
     @GetMapping
     public List<Map<String, Object>> listar() {
-        return repository.listarAprovados().stream().map(AnuncioPublicoController::paraJson).toList();
+        List<Map<String, Object>> lista = new java.util.ArrayList<>(repository.listarAprovados().stream()
+            .filter(a -> a.situacao() == null || SituacaoAdocao.DISPONIVEL.name().equals(a.situacao()))
+            .map(AnuncioPublicoController::paraJson).toList());
+        java.util.Collections.reverse(lista);
+        return lista;
     }
 
     private static Map<String, Object> paraJson(AnuncioResumoDto a) {
@@ -68,6 +80,7 @@ public class AnuncioPublicoController {
         m.put("sociavelAnimais", a.sociavelAnimais());
         m.put("vacinado", a.vacinado());
         m.put("hipoalergenico", a.hipoalergenico());
+        m.put("castrado", a.castrado());
         m.put("descricao", a.descricao());
         m.put("responsavel", a.responsavel());
         m.put("cidade", a.cidade());
@@ -76,6 +89,7 @@ public class AnuncioPublicoController {
         return m;
     }
 
+    @Operation(summary = "Publica um anúncio (multipart/form-data, com foto de até 2 MB)")
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, Object> criar(
@@ -85,6 +99,7 @@ public class AnuncioPublicoController {
             @RequestParam(defaultValue = "false") boolean sociavelAnimais,
             @RequestParam(defaultValue = "false") boolean vacinado,
             @RequestParam(defaultValue = "false") boolean hipoalergenico,
+            @RequestParam(defaultValue = "false") boolean castrado,
             @RequestParam String descricao, @RequestParam String responsavel, @RequestParam String whatsapp,
             @RequestParam String cidade, @RequestParam MultipartFile foto,
             @RequestParam(defaultValue = "false") boolean consentimento,
@@ -132,9 +147,13 @@ public class AnuncioPublicoController {
         }
 
         String status = moderacao ? PENDENTE : APROVADO;
-        AnuncioEntity a = repository.save(new AnuncioEntity(nome, especie, raca, porte, faixaEtaria, energia,
+        AnuncioEntity novo = new AnuncioEntity(nome, especie, raca, porte, faixaEtaria, energia,
             sociavelCriancas, sociavelAnimais, vacinado, hipoalergenico, descricao, responsavel, whatsapp, cidade,
-            status, tipo, bytes));
+            status, tipo, bytes);
+        novo.setCastrado(castrado);
+        AnuncioEntity a = repository.save(novo);
+        notificador.avisar("Novo anúncio: " + nome + " (" + especie + ", " + cidade + ")"
+            + (moderacao ? " aguardando aprovação em /admin.html." : " publicado."));
 
         String mensagem = moderacao
             ? "Anúncio recebido! Ele aparecerá no site depois de aprovado pela administração."
@@ -143,6 +162,7 @@ public class AnuncioPublicoController {
     }
 
     /** A foto de um anúncio. Anúncios pendentes não são servidos ao público. */
+    @Operation(summary = "Foto de um anúncio aprovado")
     @GetMapping("/{id}/foto")
     public ResponseEntity<byte[]> foto(@PathVariable Long id) {
         AnuncioEntity a = repository.findById(id)

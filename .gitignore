@@ -1,6 +1,21 @@
+# Compilação
 target/
+*.class
+*.jar
+
+# Editores (o .idea guarda variáveis de ambiente com senhas em workspace.xml)
 .idea/
 *.iml
 .vscode/
+.classpath
+.project
+.settings/
 
+# Segredos e arquivos locais
 .env
+.env.*
+!.env.example
+*.zip
+*.log
+.DS_Store
+Thumbs.db

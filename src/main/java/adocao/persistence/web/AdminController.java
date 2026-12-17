@@ -4,6 +4,9 @@ import adocao.model.*;
 import adocao.persistence.dto.*;
 import adocao.persistence.entity.*;
 import adocao.persistence.repository.*;
+import adocao.service.SituacaoAdocao;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
@@ -16,6 +19,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+@Tag(name = "Administração", description = "Exige o cabeçalho X-Admin-Key com a chave configurada em ADOCAO_CHAVE.")
+@SecurityRequirement(name = "chaveAdmin")
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
@@ -70,6 +75,11 @@ public class AdminController {
 
     // ---------- Anúncios da comunidade ----------
     @GetMapping("/anuncios") public List<AnuncioAdminDto> listarAnuncios(){return anuncios.listarParaAdmin();}
+    @PutMapping("/anuncios/{id}/situacao") public Map<String,Object> alterarSituacaoAnuncio(@PathVariable Long id,@RequestBody Map<String,String> corpo){
+        String situacao=situacao(corpo.get("situacao"));
+        if(anuncios.atualizarSituacao(id,situacao)==0) throw naoEncontrado("Anúncio não encontrado.");
+        return Map.of("id",id,"situacao",situacao);
+    }
     @PutMapping("/anuncios/{id}/status") public Map<String,Object> alterarStatusAnuncio(@PathVariable Long id,@RequestBody Map<String,String> corpo){
         String status=corpo.getOrDefault("status","").trim().toUpperCase(Locale.ROOT);
         if(!status.equals("APROVADO") && !status.equals("PENDENTE")) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Status inválido. Use APROVADO ou PENDENTE.");
@@ -86,8 +96,14 @@ public class AdminController {
         return ResponseEntity.ok().contentType(MediaType.parseMediaType(a.getFotoTipo())).header("X-Content-Type-Options","nosniff").cacheControl(CacheControl.noStore()).body(a.getFoto());
     }
 
-    private AnimalEntity novoAnimal(AnimalRequest r,String n){return new AnimalEntity(n,enumVal(Especie.class,r.especie()),texto(r.raca()),enumVal(Porte.class,r.porte()),enumVal(FaixaEtaria.class,r.faixaEtaria()),enumVal(Energia.class,r.energia()),r.sociavelCriancas(),r.sociavelAnimais(),r.vacinado(),r.hipoalergenico());}
-    private void preencher(AnimalEntity a,AnimalRequest r,String n){a.setNome(n);a.setEspecie(enumVal(Especie.class,r.especie()));a.setRaca(texto(r.raca()));a.setPorte(enumVal(Porte.class,r.porte()));a.setFaixaEtaria(enumVal(FaixaEtaria.class,r.faixaEtaria()));a.setEnergia(enumVal(Energia.class,r.energia()));a.setSociavelCriancas(r.sociavelCriancas());a.setSociavelAnimais(r.sociavelAnimais());a.setVacinado(r.vacinado());a.setHipoalergenico(r.hipoalergenico());}
+    private AnimalEntity novoAnimal(AnimalRequest r,String n){AnimalEntity a=new AnimalEntity(n,enumVal(Especie.class,r.especie()),texto(r.raca()),enumVal(Porte.class,r.porte()),enumVal(FaixaEtaria.class,r.faixaEtaria()),enumVal(Energia.class,r.energia()),r.sociavelCriancas(),r.sociavelAnimais(),r.vacinado(),r.hipoalergenico());extras(a,r);return a;}
+    private static void extras(AnimalEntity a,AnimalRequest r){
+        if(r.castrado()!=null)a.setCastrado(r.castrado());
+        if(r.descricao()!=null){String d=r.descricao().trim();if(d.length()>600)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"A descrição pode ter no máximo 600 caracteres.");a.setDescricao(d.isEmpty()?null:d);}
+        if(r.situacao()!=null&&!r.situacao().isBlank())a.setSituacao(situacao(r.situacao()));
+    }
+    private static String situacao(String s){try{return SituacaoAdocao.ler(s).name();}catch(IllegalArgumentException e){throw new ResponseStatusException(HttpStatus.BAD_REQUEST,e.getMessage());}}
+    private void preencher(AnimalEntity a,AnimalRequest r,String n){extras(a,r);a.setNome(n);a.setEspecie(enumVal(Especie.class,r.especie()));a.setRaca(texto(r.raca()));a.setPorte(enumVal(Porte.class,r.porte()));a.setFaixaEtaria(enumVal(FaixaEtaria.class,r.faixaEtaria()));a.setEnergia(enumVal(Energia.class,r.energia()));a.setSociavelCriancas(r.sociavelCriancas());a.setSociavelAnimais(r.sociavelAnimais());a.setVacinado(r.vacinado());a.setHipoalergenico(r.hipoalergenico());}
     private PessoaEntity novaPessoa(PessoaRequest r,String n){return new PessoaEntity(n,enumVal(Moradia.class,r.moradia()),r.criancas(),r.animais(),enumVal(Tempo.class,r.tempo()),r.alergico(),r.iniciante());}
     private void preencher(PessoaEntity p,PessoaRequest r,String n){p.setNome(n);p.setMoradia(enumVal(Moradia.class,r.moradia()));p.setCriancas(r.criancas());p.setAnimais(r.animais());p.setTempo(enumVal(Tempo.class,r.tempo()));p.setAlergico(r.alergico());p.setIniciante(r.iniciante());}
     private InteresseEntity novoInteresse(InteresseRequestAdmin r){AnimalEntity a=animais.findById(r.animalId()).orElseThrow(()->naoEncontrado("Animal do interesse não encontrado."));return new InteresseEntity(java.time.Instant.now(),a,texto(r.nome()),texto(r.contato()),r.mensagem()==null?"":r.mensagem().trim());}
